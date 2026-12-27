@@ -5,7 +5,8 @@
 //   node scripts/sync.mjs build   Builds the site in _site/: index.html, and in
 //                                 _site/progress/ one file per person and index.json.
 //
-// Privacy: the files hold no dates or times, and the logs show no counts.
+// Privacy: the files hold no dates or times, only episodes and counts
+// (such as how often an episode was watched again), and the logs show no counts.
 // So nobody can see from the site or the repository when someone watched.
 import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 
@@ -58,12 +59,14 @@ async function fetchProgress(key) {
   } while (cursor);
 
   let minutes = 0, rewatches = 0, rewatchMinutes = 0;
-  for (const { runtime, rewatches: r } of seen.values()) {
+  const again = {}; // episode -> how often it was watched again
+  for (const [ep, { runtime, rewatches: r }] of seen) {
     minutes += runtime;
     rewatches += r;
     rewatchMinutes += runtime * r;
+    if (r > 0) again[ep] = r;
   }
-  return { episodes: [...seen.keys()].sort(byEpisode), minutes, rewatches, rewatchMinutes };
+  return { episodes: [...seen.keys()].sort(byEpisode), minutes, rewatches, rewatchMinutes, again };
 }
 
 async function fetchOne() {

@@ -72,6 +72,7 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
    <div class="stat"><b id="epCount">0</b><small class="type">von 327 Folgen gesehen</small></div>
    <div class="stat" id="hrsBox" hidden><b id="hrs">0</b><small class="type">Stunden gejagt</small></div>
    <div class="stat" id="leftBox" hidden><b id="left">0</b><small class="type">Stunden bis zum Ende</small></div>
+   <div class="stat" id="agBox" hidden><b id="ag">0</b><small class="type">Achievements im Rewatch</small></div>
    <div class="stat" id="rewBox" hidden><b id="rew">0</b><small class="type">Folgen nochmal geschaut</small></div>
   </div>
   <p class="roadlbl type">Der Weg durch 15 Staffeln</p>
@@ -113,6 +114,14 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 main{padding:20px 0 70px}
 .season{margin-top:40px}
 .season{scroll-margin-top:16px}
+.sprog{display:flex;align-items:center;gap:14px;margin-top:14px}
+.sprog+.sprog{margin-top:8px}
+.sprog span{flex:none;width:10.5em;text-align:right;font:14px "Special Elite",monospace;color:var(--mute)}
+.sbar{flex:1;height:12px;background:#22211f;border:1px solid #3a3733;border-radius:2px;overflow:hidden}
+.sbar i{display:block;height:100%;background:linear-gradient(90deg,#9e111b,#d8222e);transition:width .8s}
+.sprog.rw .sbar{height:7px}
+.sprog.rw .sbar i{background:linear-gradient(90deg,#8a6a2a,var(--brass))}
+.sprog.rw span{color:var(--brass)}
 .season h2{font-size:30px;color:#f1e9d6;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:16px;background:radial-gradient(circle,#efeadf 0 1.1px,transparent 1.7px) 0 calc(100% - 3px)/6px 5px repeat-x,radial-gradient(circle,#cdc7ba 0 .9px,transparent 1.5px) 3px calc(100% - 1px)/7px 4px repeat-x,radial-gradient(circle,#ffffff 0 .7px,transparent 1.2px) 1px calc(100% - 6px)/9px 4px repeat-x}
 .season h2 small{font:15px "Special Elite",monospace;color:var(--mute);letter-spacing:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
@@ -131,6 +140,8 @@ main{padding:20px 0 70px}
 .card.open .ep{color:#6b5a40}
 .card.open .name{font:14px "Special Elite",monospace;color:var(--red)}
 .card.open .chip{color:var(--blood)}
+.card .seal{position:absolute;right:14px;bottom:-18px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0333f,#7c0b12);color:#fff3e0;font:900 15px Cinzel,serif;box-shadow:0 2px 6px #0007,inset 0 0 0 3px #ffffff22;transform:rotate(-10deg)}
+.grid{row-gap:30px}
 .card .badge{position:absolute;top:12px;right:10px;font:15px "Special Elite",monospace;color:var(--red);border:2px solid var(--red);padding:0 6px;transform:rotate(8deg);opacity:.85}
 .card.new{animation:burn 1.2s ease-out}
 .card .tag{position:absolute;top:-12px;left:12px;background:var(--red);color:#fff;font:13px "Special Elite",monospace;padding:1px 8px}
@@ -173,6 +184,8 @@ const isOpen=(a,w)=>a.season?count(w,a.s)===SEASONS[a.s-1]:w.has(a.id);
 const LOCK='<svg class="lock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/></svg>';
 const STAR='<span class="badge">Erledigt</span>';
 
+const againOf=a=>{const g=extra.again;if(!g)return 0;if(!a.season)return g[a.id]||0;let m=Infinity;for(let e=1;e<=SEASONS[a.s-1];e++)m=Math.min(m,g[a.s+'-'+e]||0);return m};
+let freshAgain=new Set();
 function card(a,w){
  const open=isOpen(a,w), ep=a.season?'Staffel '+a.s:'S'+a.s+' · E'+a.e;
  const chip='<span class="chip'+(a.c==='Schlüsselfolge'?' k':'')+'">'+esc(a.c)+'</span>';
@@ -183,9 +196,10 @@ function card(a,w){
   else if(!a.season&&manual.has(a.id)&&!synced.has(a.id))btn='<button data-unmark="'+a.id+'">Rückgängig</button>';
  }
  if(!open)return '<article class="card locked">'+LOCK+'<span class="ep">'+ep+'</span><h3>'+esc(a.n)+'</h3>'+chip+btn+'</article>';
- const nw=fresh.has(a.id);
+ const nw=fresh.has(a.id),ag=againOf(a),wa=!nw&&freshAgain.has(a.id);
+ const seal=ag?'<span class="seal" title="'+(ag+1)+'. Mal freigeschaltet">'+(ag+1)+'×</span>':'';
  const body=a.season?'<h3>'+esc(a.n)+'</h3><p>Alle '+SEASONS[a.s-1]+' Folgen gesehen.</p>':'<span class="name">'+esc(a.n)+'</span><h3>'+esc(dec(a.t))+'</h3><p>'+esc(dec(a.d))+'</p>';
- return '<article class="card open'+(nw?' new':'')+'">'+(nw?'<span class="tag">Neu</span>':'')+STAR+'<span class="ep">'+ep+'</span>'+body+chip+btn+'</article>';
+ return '<article class="card open'+(nw||wa?' new':'')+(ag?' again':'')+'">'+(nw?'<span class="tag">Neu</span>':wa?'<span class="tag">Wieder</span>':'')+STAR+seal+'<span class="ep">'+ep+'</span>'+body+chip+btn+'</article>';
 }
 
 function render(){
@@ -210,7 +224,11 @@ function render(){
  let h='';
  for(let s=1;s<=15;s++){
   const items=ACH.filter(a=>a.s===s);
-  h+='<section class="season" id="staffel-'+s+'"><h2>Staffel '+s+' <small>'+count(w,s)+' von '+SEASONS[s-1]+' Folgen · '+items.filter(a=>isOpen(a,w)).length+' von '+items.length+' Achievements</small></h2><div class="grid">'+items.map(a=>card(a,w)).join('')+'</div></section>';
+  const n=SEASONS[s-1],c=count(w,s);let rw=0;if(extra.again)for(let e=1;e<=n;e++)if(extra.again[s+'-'+e])rw++;
+  h+='<section class="season" id="staffel-'+s+'"><h2>Staffel '+s+' <small>'+items.filter(a=>isOpen(a,w)).length+' von '+items.length+' Achievements</small></h2>'
+   +'<div class="sprog"><div class="sbar" role="progressbar" aria-label="Staffel '+s+' gesehen" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+c+'"><i style="width:'+(c/n*100)+'%"></i></div><span>'+c+' von '+n+' Folgen</span></div>'
+   +(extra.rewatches?'<div class="sprog rw"><div class="sbar" role="progressbar" aria-label="Staffel '+s+' nochmal geschaut" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+rw+'"><i style="width:'+(rw/n*100)+'%"></i></div><span>Rewatch '+rw+' von '+n+'</span></div>':'')
+   +'<div class="grid">'+items.map(a=>card(a,w)).join('')+'</div></section>';
  }
  $('list').innerHTML=h;
  $('manualBtn').textContent=manualMode?'Abhaken beenden':'Selbst abhaken';
@@ -223,6 +241,14 @@ function settle(){
  if(was!==null&&rk>was)setTimeout(()=>toast('Neuer Rang: '+RANKS[rk][1]+'!'),5200);
  const neu=openIds.filter(id=>!known.has(id));
  known=new Set(openIds);ls.set(P+'unlocked',openIds);
+ if(extra.again){
+  const cur={};ACH.forEach(a=>{const g=againOf(a);if(g)cur[a.id]=g});
+  const prev=ls.get(P+'again',null);ls.set(P+'again',cur);
+  freshAgain=new Set(prev?Object.keys(cur).filter(id=>cur[id]>(prev[id]||0)&&!neu.includes(id)):[]);
+  const n=Object.keys(cur).length;$('ag').textContent=n;$('agBox').hidden=!n;
+  if(freshAgain.size)setTimeout(()=>toast(freshAgain.size===1?'1 Achievement im Rewatch erneut freigeschaltet!':freshAgain.size+' Achievements im Rewatch erneut freigeschaltet!'),neu.length?5200:0);
+  render();
+ }
  return neu;
 }
 
