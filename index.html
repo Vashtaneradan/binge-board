@@ -97,8 +97,6 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 <style>
 .sync{background:#141412;border-top:1px solid #2a2825;border-bottom:1px solid #2a2825;padding:18px 0}
 .sync form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
-.sync input[type=password]{flex:1 1 260px;min-height:44px;padding:0 12px;border-radius:3px;border:1px solid #4a463d;background:#0c0d0c;color:var(--ink)}
-.sync label.chk{display:flex;gap:8px;align-items:center;font-size:15px;color:var(--mute)}
 .sync p{margin:10px 0 0;font-size:16px;color:var(--mute)}
 #status{color:var(--ink)}
 #status.err{color:#ff6b73}
@@ -106,22 +104,11 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 .btn.main{background:var(--red);border-color:var(--red);color:#fff}
 .syncrow{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.syncrow button{margin:0!important}
 .sync .hint{font-size:13px;margin-top:6px}
-.sync summary{cursor:pointer;color:var(--brass);margin-top:8px;font-size:15px}
 </style>
 <section class="sync">
  <div class="wrap">
-  <form id="form">
-   <input type="password" id="key" placeholder="Refract-Schlüssel (rfk_…)" autocomplete="off" aria-label="Refract-Schlüssel">
-   <button class="main" id="go">Mit Refract abgleichen</button>
-   <label class="chk type"><input type="checkbox" id="remember"> Schlüssel auf diesem Gerät merken</label>
-   <button type="button" id="forget" hidden>Schlüssel vergessen</button>
-   <button type="button" id="manualBtn">Selbst abhaken</button>
-  </form>
-  <p id="status" class="type">Noch nicht abgeglichen.</p>
-  <details>
-   <summary class="type">So bekommst du deinen Schlüssel</summary>
-   <p>In Refract unter Integrationen → „Access and connected apps“ einen neuen Schlüssel anlegen und nur den Bereich <b>history:read</b> auswählen. Der Schlüssel wird nur einmal angezeigt. Er bleibt in diesem Browser und geht nur an getrefract.app. Du kannst ihn in Refract jederzeit widerrufen.</p>
-  </details>
+  <div id="form"><button type="button" id="manualBtn">Selbst abhaken</button></div>
+  <p id="status" class="type">Noch kein Fortschritt verfügbar.</p>
  </div>
 </section>
 
@@ -144,7 +131,7 @@ main{padding:20px 0 70px}
 .card .ep{font:14px "Special Elite",monospace}
 .card h3{margin:0;font:700 22px/1.15 Cinzel,serif}
 .card p{margin:0;font-size:17px;line-height:1.4}
-.chip{align-self:flex-start;font:13px "Special Elite",monospace;padding:1px 8px;border:1px solid currentColor;border-radius:2px;opacity:.8}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:22px;line-height:1;font:13px/1 "Special Elite",monospace;padding:4px 8px 3px;border:1px solid currentColor;border-radius:2px;opacity:.8}
 .card.locked{background:#151513;border:1px solid #2f2c27;color:var(--mute)}
 .card.locked h3{color:#a9a495}
 .card.locked .chip.k{color:#ff6b73;opacity:1}
@@ -165,11 +152,11 @@ header .hole{position:absolute;color:#d9cfb8;opacity:.75}
 .rank svg{width:58px;height:14px;vertical-align:-1px;margin-right:8px}
 footer .park{position:relative}
 footer .blade{position:absolute;width:26px;height:132px;top:-46px}
-.card .seal{position:absolute;right:14px;bottom:-18px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0333f,#7c0b12);color:#fff3e0;font:900 15px Cinzel,serif;box-shadow:0 2px 6px #0007,inset 0 0 0 3px #ffffff22;transform:rotate(-10deg)}
+.card .seal{line-height:1;position:absolute;right:14px;bottom:-18px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0333f,#7c0b12);color:#fff3e0;font:900 15px Cinzel,serif;box-shadow:0 2px 6px #0007,inset 0 0 0 3px #ffffff22;transform:rotate(-10deg)}
 .grid{row-gap:30px}
-.card .badge{position:absolute;top:12px;right:10px;font:15px "Special Elite",monospace;color:var(--red);border:2px solid var(--red);padding:0 6px;transform:rotate(8deg);opacity:.85}
+.card .badge{position:absolute;top:12px;right:10px;display:inline-flex;align-items:center;justify-content:center;line-height:1;font:15px/1 "Special Elite",monospace;color:var(--red);border:2px solid var(--red);padding:5px 7px 4px;transform:rotate(8deg);opacity:.85}
 .card.new{animation:burn 1.2s ease-out}
-.card .tag{position:absolute;top:-12px;left:12px;background:var(--red);color:#fff;font:13px "Special Elite",monospace;padding:1px 8px}
+.card .tag{position:absolute;top:-12px;left:12px;display:inline-flex;align-items:center;line-height:1;background:var(--red);color:#fff;font:13px/1 "Special Elite",monospace;padding:5px 8px 4px}
 .card button{align-self:flex-start;margin-top:6px;min-height:36px;font-size:14px}
 .card.open button{background:transparent;color:var(--pink);border-color:#9c8c6c}
 @keyframes burn{0%{box-shadow:0 0 0 0 #ff3b2f,0 0 60px 20px #ff3b2f;filter:brightness(1.6)}100%{box-shadow:0 8px 20px #0008;filter:none}}
@@ -188,13 +175,13 @@ footer p{margin:4px 0}
 {
 const EPS=[{"s": 1, "e": 1, "c": "Schlüsselfolge", "n": "Auf die Straße", "t": "UGlsb3Q=", "d": "U2FtIHVuZCBEZWFuIG1hY2hlbiBzaWNoIGltIEltcGFsYSBhdWYgZGllIFN1Y2hlIG5hY2ggaWhyZW0gdmVyc2Nod3VuZGVuZW4gVmF0ZXIu"}, {"s": 1, "e": 22, "c": "Schlüsselfolge", "n": "Erstes Staffelfinale", "t": "RGV2aWwncyBUcmFw", "d": "U2hvd2Rvd24gbWl0IGRlbSBnZWxiZW4gRMOkbW9uIHVuZCBlaW4gU3RhZmZlbGVuZGUgbWl0IFZvbGxicmVtc3VuZy4="}, {"s": 2, "e": 1, "c": "Schlüsselfolge", "n": "Der Morgen danach", "t": "SW4gTXkgVGltZSBvZiBEeWluZw==", "d": "TmFjaCBkZW0gVW5mYWxsIGvDpG1wZnQgRGVhbiB1bXMgw5xiZXJsZWJlbiwgdW5kIEpvaG4gdHJpZmZ0IGVpbmUgZm9sZ2Vuc2Nod2VyZSBFbnRzY2hlaWR1bmcu"}, {"s": 2, "e": 15, "c": "Comedy", "n": "Wer lügt hier?", "t": "VGFsbCBUYWxlcw==", "d": "RXJzdGVyIEF1ZnRyaXR0IGRlcyBUcmlja3N0ZXJzLg=="}, {"s": 2, "e": 18, "c": "Meta", "n": "Hinter den Kulissen", "t": "SG9sbHl3b29kIEJhYnlsb24=", "d": "RWluIEZhbGwgYW0gU2V0IGVpbmVzIEhvcnJvcmZpbG1zLCBtaXQgdmllbGVuIFNlaXRlbmhpZWJlbiBhdWYgSG9sbHl3b29kLg=="}, {"s": 2, "e": 22, "c": "Schlüsselfolge", "n": "Zweites Staffelfinale", "t": "QWxsIEhlbGwgQnJlYWtzIExvb3NlLCBQYXJ0IDI=", "d": "RWluIEjDtmxsZW50b3Igw7ZmZm5ldCBzaWNoLCB1bmQgRGVhbiBnZWh0IGVpbmVuIFBha3QgZWluLCB1bSBTYW0genUgcmV0dGVuLg=="}, {"s": 3, "e": 11, "c": "Comedy", "n": "Und täglich grüßt …", "t": "TXlzdGVyeSBTcG90", "d": "RWluZSBaZWl0c2NobGVpZmUsIGluIGRlciBEZWFuIGltbWVyIHdpZWRlciBhdWYgYWJzdXJkZSBXZWlzZSBzdGlyYnQu"}, {"s": 3, "e": 13, "c": "Besonderer Stil", "n": "Wackelkamera", "t": "R2hvc3RmYWNlcnM=", "d": "Rm91bmQtRm9vdGFnZS1Gb2xnZSBhdXMgU2ljaHQgZGVyIEdob3N0ZmFjZXJzLg=="}, {"s": 3, "e": 16, "c": "Schlüsselfolge", "n": "Drittes Staffelfinale", "t": "Tm8gUmVzdCBmb3IgdGhlIFdpY2tlZA==", "d": "RGVhbnMgUGFrdCBsw6R1ZnQgYWIu"}, {"s": 4, "e": 1, "c": "Schlüsselfolge", "n": "Neuanfang", "t": "TGF6YXJ1cyBSaXNpbmc=", "d": "RGVhbiBpc3QgenVyw7xjayBhdXMgZGVyIEjDtmxsZSwgdW5kIGplbWFuZCBoYXQgaWhuIGhlcmF1c2dlaG9sdDogQ2FzdGllbCBiZXRyaXR0IGRpZSBCw7xobmUu"}, {"s": 4, "e": 3, "c": "Meilenstein", "n": "Zeitreisender", "t": "SW4gdGhlIEJlZ2lubmluZw==", "d": "RGVhbiB0cmlmZnQgc2VpbmUganVuZ2VuIEVsdGVybi4="}, {"s": 4, "e": 5, "c": "Besonderer Stil", "n": "Schwarz-Weiß", "t": "TW9uc3RlciBNb3ZpZQ==", "d": "SW4gU2Nod2Fyei1XZWnDnyBnZWRyZWh0LCBhbHMgSG9tbWFnZSBhbiBkaWUgYWx0ZW4gVW5pdmVyc2FsLU1vbnN0ZXJmaWxtZS4="}, {"s": 4, "e": 6, "c": "Comedy", "n": "Angsthase", "t": "WWVsbG93IEZldmVy", "d": "RGVhbiBiZWtvbW10IGVpbmUgQW5nc3RrcmFua2hlaXQuIERhenUgZGllIGJlcsO8aG10ZSDigJ5FeWUgb2YgdGhlIFRpZ2Vy4oCcLVN6ZW5lLg=="}, {"s": 4, "e": 17, "c": "Comedy", "n": "Büroalltag", "t": "SXQncyBhIFRlcnJpYmxlIExpZmU=", "d": "UGFyYWxsZWx1bml2ZXJzdW06IERlYW4gU21pdGggdW5kIFNhbSBXZXNzb24gaW0gR3Jvw59yYXVtYsO8cm8u"}, {"s": 4, "e": 18, "c": "Meta", "n": "Gut geschrieben", "t": "VGhlIE1vbnN0ZXIgYXQgdGhlIEVuZCBvZiBUaGlzIEJvb2s=", "d": "Q2h1Y2sgdW5kIGRpZSBTdXBlcm5hdHVyYWwtQsO8Y2hlciB0YXVjaGVuIGF1Zi4="}, {"s": 4, "e": 22, "c": "Schlüsselfolge", "n": "Viertes Staffelfinale", "t": "THVjaWZlciBSaXNpbmc=", "d": "RGFzIGxldHp0ZSBTaWVnZWwgYnJpY2h0Lg=="}, {"s": 5, "e": 4, "c": "Meilenstein", "n": "Blick nach vorn", "t": "VGhlIEVuZA==", "d": "RGVhbiBzaWVodCBlaW5lIGTDvHN0ZXJlIFp1a3VuZnQgaW0gSmFociAyMDE0Lg=="}, {"s": 5, "e": 8, "c": "Meta", "n": "Zapper", "t": "Q2hhbmdpbmcgQ2hhbm5lbHM=", "d": "RGVyIFRyaWNrc3RlciBzcGVycnQgZGllIEJyw7xkZXIgaW4gVFYtRm9ybWF0ZTogU2l0Y29tLCBEci4gU2V4eSBNLkQuLCBHYW1lc2hvdy4="}, {"s": 5, "e": 9, "c": "Meta", "n": "Fan-Treffen", "t": "VGhlIFJlYWwgR2hvc3RidXN0ZXJz", "d": "RWluIEZhbGwgYXVmIGVpbmVyIFN1cGVybmF0dXJhbC1GYW4tQ29udmVudGlvbi4="}, {"s": 5, "e": 22, "c": "Meilenstein", "n": "Fünftes Staffelfinale", "t": "U3dhbiBTb25n", "d": "RGFzIEVuZGUsIGRhcyBTZXJpZW5zY2jDtnBmZXIgRXJpYyBLcmlwa2UgdXJzcHLDvG5nbGljaCBnZXBsYW50IGhhdHRlLg=="}, {"s": 6, "e": 4, "c": "Meilenstein", "n": "Bobbys Wochenende", "t": "V2Vla2VuZCBhdCBCb2JieSdz", "d": "Qm9iYnkgaW0gTWl0dGVscHVua3QuIFJlZ2llZGViw7x0IHZvbiBKZW5zZW4gQWNrbGVzLg=="}, {"s": 6, "e": 9, "c": "Besonderer Stil", "n": "Die Wahrheit ist irgendwo", "t": "Q2xhcCBZb3VyIEhhbmRzIElmIFlvdSBCZWxpZXZl", "d": "QWt0ZS1YLUhvbW1hZ2UsIG1pdCBlaWdlbmVtIFZvcnNwYW5uLg=="}, {"s": 6, "e": 15, "c": "Meta", "n": "Vierte Wand", "t": "VGhlIEZyZW5jaCBNaXN0YWtl", "d": "U2FtIHVuZCBEZWFuIGxhbmRlbiBpbiBkZXIgZWNodGVuIFdlbHQgYWxzIEphcmVkIFBhZGFsZWNraSB1bmQgSmVuc2VuIEFja2xlcy4="}, {"s": 6, "e": 18, "c": "Besonderer Stil", "n": "Yeehaw", "t": "RnJvbnRpZXJsYW5k", "d": "WmVpdHJlaXNlIGluIGRlbiBXaWxkZW4gV2VzdGVuLg=="}, {"s": 6, "e": 22, "c": "Schlüsselfolge", "n": "Sechstes Staffelfinale", "t": "VGhlIE1hbiBXaG8gS25ldyBUb28gTXVjaA==", "d": "Q2FzdGllbCBncmVpZnQgbmFjaCBkZXIgTWFjaHQgZGVyIFNlZWxlbiBhdXMgZGVtIEZlZ2VmZXVlci4="}, {"s": 7, "e": 10, "c": "Schlüsselfolge", "n": "Taschentücher bereit", "t": "RGVhdGgncyBEb29y", "d": "Qm9iYnkga8OkbXBmdCBpbiBzZWluZW4gRXJpbm5lcnVuZ2VuIHVtcyDDnGJlcmxlYmVuLg=="}, {"s": 7, "e": 12, "c": "Besonderer Stil", "n": "1944", "t": "VGltZSBBZnRlciBUaW1l", "d": "RGVhbiBsYW5kZXQgaW0gSmFociAxOTQ0IHVuZCBlcm1pdHRlbHQgbWl0IEVsaW90IE5lc3Mu"}, {"s": 7, "e": 23, "c": "Schlüsselfolge", "n": "Siebtes Staffelfinale", "t": "U3Vydml2YWwgb2YgdGhlIEZpdHRlc3Q=", "d": "U2hvd2Rvd24gbWl0IERpY2sgUm9tYW4sIG1pdCBGb2xnZW4gZsO8ciBEZWFuIHVuZCBDYXN0aWVsLg=="}, {"s": 8, "e": 11, "c": "Comedy", "n": "Rollenspiel", "t": "TEFSUCBhbmQgdGhlIFJlYWwgR2lybA==", "d": "RWluIEZhbGwgYXVmIGVpbmVtIExpdmUtUm9sbGVuc3BpZWwsIG1pdCBDaGFybGllLg=="}, {"s": 8, "e": 23, "c": "Schlüsselfolge", "n": "Achtes Staffelfinale", "t": "U2FjcmlmaWNl", "d": "RGllIFByw7xmdW5nZW4sIHVtIGRpZSBIw7ZsbGUgenUgdmVyc2llZ2VsbiwgdW5kIGRlciBGYWxsIGRlciBFbmdlbC4="}, {"s": 9, "e": 20, "c": "Spin-off-Pilot", "n": "Neue Gesichter", "t": "Qmxvb2RsaW5lcw==", "d": "QmFja2Rvb3ItUGlsb3QgZsO8ciBlaW5lIFNwaW4tb2ZmLVNlcmllLCBkaWUgbmllIGJlc3RlbGx0IHd1cmRlLg=="}, {"s": 9, "e": 23, "c": "Schlüsselfolge", "n": "Neuntes Staffelfinale", "t": "RG8gWW91IEJlbGlldmUgaW4gTWlyYWNsZXM=", "d": "RGVhbiBnZWdlbiBNZXRhdHJvbiwgbWl0IGRlbSBLYWluc21hbCB1bmQgZWluZW0gRW5kZSwgZGFzIGFsbGVzIHZlcsOkbmRlcnQu"}, {"s": 10, "e": 5, "c": "Meta", "n": "Showtime", "t": "RmFuIEZpY3Rpb24=", "d": "RGllIDIwMC4gRm9sZ2U6IGVpbiBTdXBlcm5hdHVyYWwtTXVzaWNhbCBhbiBlaW5lciBNw6RkY2hlbnNjaHVsZS4="}, {"s": 10, "e": 23, "c": "Schlüsselfolge", "n": "Zehntes Staffelfinale", "t": "QnJvdGhlcidzIEtlZXBlcg==", "d": "RGFzIEthaW5zbWFsIGZvcmRlcnQgc2VpbmVuIFByZWlzLCB1bmQgZGllIER1bmtlbGhlaXQgd2lyZCBiZWZyZWl0Lg=="}, {"s": 11, "e": 4, "c": "Besonderer Stil", "n": "Beifahrersitz", "t": "QmFieQ==", "d": "RGllIGdhbnplIEZvbGdlIGF1cyBkZXIgU2ljaHQgZGVzIEltcGFsYS4="}, {"s": 11, "e": 8, "c": "Comedy", "n": "Imaginärer Freund", "t": "SnVzdCBNeSBJbWFnaW5hdGlvbg==", "d": "U2FtcyBpbWFnaW7DpHJlciBGcmV1bmQgYXVzIGRlciBLaW5kaGVpdCB0YXVjaHQgd2llZGVyIGF1Zi4="}, {"s": 11, "e": 20, "c": "Meilenstein", "n": "Große Enthüllung", "t": "RG9uJ3QgQ2FsbCBNZSBTaHVybGV5", "d": "Q2h1Y2tzIGdyb8OfZSBFbnRow7xsbHVuZy4="}, {"s": 11, "e": 23, "c": "Schlüsselfolge", "n": "Elftes Staffelfinale", "t": "QWxwaGEgYW5kIE9tZWdh", "d": "R290dCwgQW1hcmEgdW5kIGRhcyBTY2hpY2tzYWwgZGVyIFdlbHQsIHBsdXMgZWluZSBSw7xja2tlaHIsIG1pdCBkZXIgbmllbWFuZCBnZXJlY2huZXQgaGF0Lg=="}, {"s": 12, "e": 23, "c": "Schlüsselfolge", "n": "Zwölftes Staffelfinale", "t": "QWxsIEFsb25nIHRoZSBXYXRjaHRvd2Vy", "d": "RWluIFJpc3MgaW4gZWluZSBhbmRlcmUgV2VsdCB1bmQgZGllIEdlYnVydCB2b24gTHV6aWZlcnMgU29obi4="}, {"s": 13, "e": 10, "c": "Spin-off-Pilot", "n": "Schwesternschaft", "t": "V2F5d2FyZCBTaXN0ZXJz", "d": "Sm9keSwgQ2xhaXJlLCBBbGV4LCBEb25uYSB1bmQgUGF0aWVuY2UgYWxzIGVpZ2VuZXMgVGVhbS4gQmFja2Rvb3ItUGlsb3QsIGJlaSBGYW5zIGJpcyBoZXV0ZSBoZWnDnyBnZWxpZWJ0Lg=="}, {"s": 13, "e": 16, "c": "Crossover", "n": "Zeichentrick", "t": "U2Nvb2J5bmF0dXJhbA==", "d": "Q3Jvc3NvdmVyIG1pdCBTY29vYnktRG9vIGFscyBaZWljaGVudHJpY2su"}, {"s": 13, "e": 23, "c": "Schlüsselfolge", "n": "Dreizehntes Staffelfinale", "t": "TGV0IHRoZSBHb29kIFRpbWVzIFJvbGw=", "d": "U2hvd2Rvd24gbWl0IGRlbSBNaWNoYWVsIGF1cyBkZXIgYW5kZXJlbiBXZWx0LCB1bmQgRGVhbiBzYWd0IEphLg=="}, {"s": 14, "e": 13, "c": "Meilenstein", "n": "300", "t": "TGViYW5vbg==", "d": "RGllIDMwMC4gRm9sZ2U6IEpvaG4gV2luY2hlc3RlciBrZWhydCB6dXLDvGNrLg=="}, {"s": 14, "e": 20, "c": "Schlüsselfolge", "n": "Vierzehntes Staffelfinale", "t": "TW9yaWFo", "d": "Q2h1Y2sgemVpZ3Qgc2VpbiB3YWhyZXMgR2VzaWNodC4="}, {"s": 15, "e": 18, "c": "Meilenstein", "n": "Gänsehaut", "t": "RGVzcGFpcg==", "d": "Q2FzdGllbHMgR2VzdMOkbmRuaXMu"}, {"s": 15, "e": 20, "c": "Meilenstein", "n": "Das Ende der Straße", "t": "Q2FycnkgT24=", "d": "RGFzIFNlcmllbmZpbmFsZS4="}];
 const SEASONS=[22,22,16,22,22,22,23,23,23,23,23,23,23,20,20];
-const TMDB=1622, API='https://getrefract.app/v1/history/episodes';
 const $=id=>document.getElementById(id);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const dec=s=>new TextDecoder().decode(Uint8Array.from(atob(s),c=>c.charCodeAt(0)));
 const ls={get(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}},set(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}},del(k){try{localStorage.removeItem(k)}catch(e){}}};
 
 let P='spn.';
+ls.del('spn.key');ls.del('spn.syncedAt');
 let synced=new Set(ls.get(P+'synced',[])), manual=new Set(ls.get(P+'manual',[]));
 let known=new Set(ls.get(P+'unlocked',[])), fresh=new Set();
 let manualMode=ls.get('spn.manualMode',false);
@@ -287,41 +274,6 @@ function settle(){
 function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,5000)}
 function status(msg,err){const s=$('status');s.textContent=msg;s.className=err?'err':''}
 
-async function sync(key){
- $('go').disabled=true;status('Lade Verlauf aus Refract …');
- const got=new Set();let cursor=null,pages=0;
- try{
-  do{
-   const u=new URL(API);u.searchParams.set('limit','200');if(cursor)u.searchParams.set('cursor',cursor);
-   const r=await fetch(u.toString(),{headers:{Authorization:'Bearer '+key,Accept:'application/json'}});
-   if(r.status===429){const wait=(+r.headers.get('Retry-After')||10);status('Kurze Pause, Refract bremst ('+wait+' s) …');await new Promise(o=>setTimeout(o,wait*1000));continue}
-   if(r.status===401)throw Object.assign(new Error('Der Schlüssel wird nicht angenommen. Ist er richtig kopiert und nicht abgelaufen?'),{status:r.status});
-   if(r.status===403)throw Object.assign(new Error('Dem Schlüssel fehlt der Bereich history:read.'),{status:r.status});
-   if(!r.ok)throw Object.assign(new Error('Refract antwortet mit Fehler '+r.status+'.'),{status:r.status});
-   const j=await r.json();
-   for(const x of j.data||[]){if(x.show&&x.show.type==='show'&&x.show.ids&&+x.show.ids.tmdb===TMDB&&x.episode&&x.episode.season>0)got.add(x.episode.season+'-'+x.episode.number)}
-   cursor=j.has_more?j.next_cursor:null;pages++;
-   status('Lade Verlauf aus Refract … Seite '+pages);
-  }while(cursor);
-  synced=got;ls.set(P+'synced',[...got]);ls.set('spn.syncedAt',new Date().toLocaleString('de-DE'));
-  const neu=settle();fresh=new Set(neu);render();
-  status('Abgeglichen am '+ls.get('spn.syncedAt','')+': '+got.size+' Supernatural-Folgen in Refract.');
-  if(neu.length)toast(neu.length===1?'1 neues Achievement freigeschaltet!':neu.length+' neue Achievements freigeschaltet!');
- }catch(e){
-  if(e&&e.status)status(e.message,true);
-  else status('Refract lässt den Abruf von dieser Seite aus nicht zu. Du kannst Folgen stattdessen mit „Selbst abhaken“ markieren.',true);
- }finally{$('go').disabled=false}
-}
-
-$('form').addEventListener('submit',e=>{
- e.preventDefault();
- const key=$('key').value.trim()||ls.get('spn.key','');
- if(!key.startsWith('rfk_')){status('Bitte einen Refract-Schlüssel eingeben, er beginnt mit rfk_.',true);return}
- if($('remember').checked){ls.set('spn.key',key);$('forget').hidden=false}
- $('key').value='';$('key').placeholder=$('remember').checked?'Schlüssel gespeichert':'Refract-Schlüssel (rfk_…)';
- sync(key);
-});
-$('forget').addEventListener('click',()=>{ls.del('spn.key');$('forget').hidden=true;$('remember').checked=false;$('key').placeholder='Refract-Schlüssel (rfk_…)';status('Schlüssel gelöscht.')});
 const go=e=>{const b=e.target.closest('[data-go]');if(!b)return;const el=document.getElementById('staffel-'+b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 $('road').addEventListener('click',go);$('miles').addEventListener('click',go);
 $('manualBtn').addEventListener('click',()=>{manualMode=!manualMode;ls.set('spn.manualMode',manualMode);render()});
@@ -359,9 +311,7 @@ async function boot(){
  let idx=null;
  try{const r=await fetch('progress/index.json?t='+Date.now(),{cache:'no-store'});if(r.ok)idx=await r.json()}catch(e){}
  if(!idx||!Array.isArray(idx.people)||!idx.people.length){
-  const saved=ls.get('spn.key','');
-  if(saved){$('remember').checked=true;$('forget').hidden=false;$('key').placeholder='Schlüssel gespeichert';sync(saved)}
-  else if(ls.get('spn.syncedAt',''))status('Zuletzt abgeglichen am '+ls.get('spn.syncedAt','')+'.');
+  status('Noch kein Fortschritt verfügbar. Du kannst Folgen mit „Selbst abhaken“ markieren.');
   return;
  }
  const want=decodeURIComponent(location.hash.slice(1)).toLowerCase();
@@ -372,7 +322,7 @@ async function boot(){
  synced=new Set(ls.get(P+'synced',[]));manual=new Set(ls.get(P+'manual',[]));known=new Set(ls.get(P+'unlocked',[]));
  document.querySelector('.kicker').textContent="Hunter's Journal von "+me.name;
  document.title='Supernatural Achievements · '+me.name;
- $('form').hidden=true;document.querySelector('.sync details').hidden=true;
+ $('form').hidden=true;
  try{
   const r=await fetch('progress/'+encodeURIComponent(me.id)+'.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw 0;
