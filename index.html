@@ -311,6 +311,7 @@ settle();
 const fmt=d=>d?new Date(d).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}):'';
 function picker(idx){
  $('next').textContent='Wähle, wessen Fortschritt du sehen willst.';
+ ['rank','drive','road','miles'].forEach(i=>$(i).hidden=true);document.querySelectorAll('.stats,.roadlbl').forEach(e=>e.hidden=true);
  document.querySelector('.sync').hidden=true;
  const ppl=[...idx.people].sort((a,b)=>b.episodes-a.episodes||a.name.localeCompare(b.name));
  $('list').innerHTML='<section class="season"><h2>Wer jagt gerade? <small>Rangliste nach gesehenen Folgen</small></h2><div class="grid">'+ppl.map((x,i)=>'<a class="card open person" href="#'+encodeURIComponent(x.id)+'"><span class="ep">Platz '+(i+1)+'</span><h3>'+esc(x.name)+'</h3><p>'+x.episodes+' von 327 Folgen</p><span class="pbar"><i style="width:'+(x.episodes/327*100)+'%"></i></span></a>').join('')+'</div></section>';
