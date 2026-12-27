@@ -91,7 +91,6 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
   <div style="position:relative"><div class="road" id="road" aria-label="Fortschritt je Staffel"></div></div>
   <div class="miles" id="miles"></div>
   <p class="next type" id="next"></p>
-  <span class="shells deco" aria-hidden="true"><svg style="transform:rotate(95deg)"><use href="#shell" width="100%" height="100%"/></svg><svg style="transform:rotate(70deg) translateX(6px)"><use href="#shell" width="100%" height="100%"/></svg><svg style="transform:rotate(-80deg)"><use href="#shell" width="100%" height="100%"/></svg></span>
  </div>
 </header>
 
@@ -182,7 +181,7 @@ footer .park .beam{display:none}
 footer p{margin:4px 0}
 </style>
 <main class="wrap" id="list"></main>
-<footer><div class="park"><svg class="blade" style="left:-34px;transform:rotate(-38deg)" aria-hidden="true"><use href="#blade" width="100%" height="100%"/></svg><svg class="blade" style="right:-34px;transform:rotate(38deg)" aria-hidden="true"><use href="#blade" width="100%" height="100%"/></svg><span class="deco" style="left:18%;bottom:-8px;display:flex;gap:6px" aria-hidden="true"><svg width="10" height="30" style="transform:rotate(80deg)"><use href="#shell" width="100%" height="100%"/></svg><svg width="10" height="30" style="transform:rotate(-60deg)"><use href="#shell" width="100%" height="100%"/></svg></span><svg class="impala" style="width:100%" viewBox="0 0 240 66" aria-hidden="true"><defs><linearGradient id="beam2" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M234 36 L320 22 L320 56 Z" fill="url(#beam2)"/><path d="M8 46 L10 37 Q12 32 22 31 L60 29 L82 14 Q87 11 95 11 L150 11 Q158 11 164 15 L188 29 L222 31 Q232 32 234 38 L236 46 Q236 50 230 50 L206 50 A18 18 0 0 0 170 50 L72 50 A18 18 0 0 0 36 50 L14 50 Q8 50 8 46Z" fill="#050505" stroke="#3a3a38" stroke-width="1.2"/><path d="M90 15 L122 15 L122 28 L70 28Z M128 15 L150 15 Q156 15 160 18 L178 28 L128 28Z" fill="#1d2326" stroke="#6d6d68" stroke-width="1"/><path d="M14 39 H230" stroke="#9c9c96" stroke-width="1.4"/><circle cx="54" cy="50" r="13" fill="#111"/><circle cx="54" cy="50" r="6" fill="#8d8d88"/><circle cx="188" cy="50" r="13" fill="#111"/><circle cx="188" cy="50" r="6" fill="#8d8d88"/><rect x="229" y="34" width="6" height="5" rx="1" fill="#ffe9a8"/><rect x="8" y="36" width="5" height="6" rx="1" fill="#c8202f"/></svg></div><p class="type">Ende der Straße? Noch nicht. Weiterfahren.</p><p class="type" style="font-size:13px">Der Fortschritt kommt alle 3 Stunden frisch aus Refract.</p></footer>
+<footer><div class="park"><svg class="impala" style="width:100%" viewBox="0 0 240 66" aria-hidden="true"><defs><linearGradient id="beam2" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M234 36 L320 22 L320 56 Z" fill="url(#beam2)"/><path d="M8 46 L10 37 Q12 32 22 31 L60 29 L82 14 Q87 11 95 11 L150 11 Q158 11 164 15 L188 29 L222 31 Q232 32 234 38 L236 46 Q236 50 230 50 L206 50 A18 18 0 0 0 170 50 L72 50 A18 18 0 0 0 36 50 L14 50 Q8 50 8 46Z" fill="#050505" stroke="#3a3a38" stroke-width="1.2"/><path d="M90 15 L122 15 L122 28 L70 28Z M128 15 L150 15 Q156 15 160 18 L178 28 L128 28Z" fill="#1d2326" stroke="#6d6d68" stroke-width="1"/><path d="M14 39 H230" stroke="#9c9c96" stroke-width="1.4"/><circle cx="54" cy="50" r="13" fill="#111"/><circle cx="54" cy="50" r="6" fill="#8d8d88"/><circle cx="188" cy="50" r="13" fill="#111"/><circle cx="188" cy="50" r="6" fill="#8d8d88"/><rect x="229" y="34" width="6" height="5" rx="1" fill="#ffe9a8"/><rect x="8" y="36" width="5" height="6" rx="1" fill="#c8202f"/></svg></div><p class="type">Ende der Straße? Noch nicht. Weiterfahren.</p><p class="type" style="font-size:13px">Der Fortschritt kommt alle 3 Stunden frisch aus Refract.</p></footer>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -340,7 +339,7 @@ settle();
 const fmt=d=>d?new Date(d).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}):'';
 function picker(idx){
  $('next').textContent='Wähle, wessen Fortschritt du sehen willst.';
- ['drive','road','miles'].forEach(i=>$(i).hidden=true);document.querySelectorAll('.stats,.roadlbl,.rank,.shells').forEach(e=>e.hidden=true);
+ ['drive','road','miles'].forEach(i=>$(i).hidden=true);document.querySelectorAll('.stats,.roadlbl,.rank').forEach(e=>e.hidden=true);
  document.querySelector('.sync').hidden=true;
  const ppl=[...idx.people].sort((a,b)=>b.episodes-a.episodes||a.name.localeCompare(b.name));
  $('list').innerHTML='<section class="season"><h2>Wer jagt gerade? <small>Rangliste nach gesehenen Folgen</small></h2><div class="grid">'+ppl.map((x,i)=>'<a class="card open person" href="#'+encodeURIComponent(x.id)+'"><span class="ep">Platz '+(i+1)+'</span><h3>'+esc(x.name)+'</h3><p>'+x.episodes+' von 327 Folgen</p><span class="pbar"><i style="width:'+(x.episodes/327*100)+'%"></i></span></a>').join('')+'</div></section>';
