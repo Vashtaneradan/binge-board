@@ -13,18 +13,56 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  sync:
+  people:
     runs-on: ubuntu-latest
+    outputs:
+      list: ${{ steps.read.outputs.list }}
+    steps:
+      - uses: actions/checkout@v5
+      - id: read
+        run: echo "list=$(jq -c . people.json)" >> "$GITHUB_OUTPUT"
+
+  fetch:
+    needs: people
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        person: ${{ fromJSON(needs.people.outputs.list) }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
       - name: Fetch progress from Refract
-        run: node scripts/sync.mjs
+        run: node scripts/sync.mjs fetch
         env:
-          # All repository secrets as JSON. The script uses only REFRACT_KEY_<NAME>.
-          ALL_SECRETS: ${{ toJSON(secrets) }}
+          PERSON: ${{ matrix.person }}
+          # Only the secret of this one person: REFRACT_KEY_<PERSON>.
+          REFRACT_KEY: ${{ secrets[format('REFRACT_KEY_{0}', matrix.person)] }}
+      - uses: actions/upload-artifact@v4
+        with:
+          name: progress-${{ matrix.person }}
+          path: out/
+          retention-days: 1
+
+  commit:
+    needs: fetch
+    if: ${{ !cancelled() }}
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - uses: actions/download-artifact@v4
+        continue-on-error: true # no artifact when every fetch failed
+        with:
+          pattern: progress-*
+          path: out/
+          merge-multiple: true
+      - name: Merge progress
+        run: node scripts/sync.mjs merge
       - name: Commit progress if it changed
         run: |
           if [ -n "$(git status --porcelain progress)" ]; then
