@@ -16,20 +16,21 @@ jobs:
   sync:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
         with:
-          node-version: 20
+          node-version: 22
       - name: Fetch progress from Refract
         run: node scripts/sync.mjs
         env:
-          REFRACT_KEY: ${{ secrets.REFRACT_KEY }}
-      - name: Commit progress.json if it changed
+          # All repository secrets as JSON. The script uses only REFRACT_KEY_<NAME>.
+          ALL_SECRETS: ${{ toJSON(secrets) }}
+      - name: Commit progress if it changed
         run: |
-          if [ -n "$(git status --porcelain progress.json)" ]; then
+          if [ -n "$(git status --porcelain progress)" ]; then
             git config user.name "github-actions[bot]"
             git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add progress.json
+            git add progress
             git commit -m "Update watch progress"
             git push
           fi
