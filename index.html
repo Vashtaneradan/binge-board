@@ -91,6 +91,10 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 .sync p{margin:10px 0 0;font-size:16px;color:var(--mute)}
 #status{color:var(--ink)}
 #status.err{color:#ff6b73}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;border:1px solid #4a463d;background:#1d1d1b;color:var(--ink);font:16px "Special Elite","Courier New",monospace;text-decoration:none}
+.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.syncrow{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.syncrow button{margin:0!important}
+.sync .hint{font-size:13px;margin-top:6px}
 .sync summary{cursor:pointer;color:var(--brass);margin-top:8px;font-size:15px}
 </style>
 <section class="sync">
@@ -311,9 +315,20 @@ function picker(idx){
  const ppl=[...idx.people].sort((a,b)=>b.episodes-a.episodes||a.name.localeCompare(b.name));
  $('list').innerHTML='<section class="season"><h2>Wer jagt gerade? <small>Rangliste nach gesehenen Folgen</small></h2><div class="grid">'+ppl.map((x,i)=>'<a class="card open person" href="#'+encodeURIComponent(x.id)+'"><span class="ep">Platz '+(i+1)+'</span><h3>'+esc(x.name)+'</h3><p>'+x.episodes+' von 327 Folgen</p><span class="pbar"><i style="width:'+(x.episodes/327*100)+'%"></i></span></a>').join('')+'</div></section>';
 }
+let lastText='';
+function syncButton(me){
+ if(!/\.github\.io$/.test(location.hostname))return;
+ const owner=location.hostname.split('.')[0],repo=location.pathname.split('/')[1];
+ if(!repo)return;
+ const a=document.createElement('a');a.className='btn main';a.textContent='Jetzt abgleichen';a.target='_blank';a.rel='noopener';
+ a.href='https://github.com/'+owner+'/'+repo+'/actions/workflows/sync.yml';
+ const hint=document.createElement('p');hint.className='type hint';hint.textContent='Öffnet GitHub: dort auf „Run workflow“ klicken (nur mit Zugriff auf das Repository). Diese Seite lädt sich danach von selbst neu.';
+ a.onclick=()=>{let n=0;status('Warte auf den neuen Abgleich … das dauert meist ein bis zwei Minuten.');clearInterval(syncButton.t);syncButton.t=setInterval(async()=>{n++;try{const r=await fetch('progress/'+encodeURIComponent(me.id)+'.json?t='+Date.now(),{cache:'no-store'});if(r.ok&&(await r.text())!==lastText)location.reload()}catch(e){}if(n>=24){clearInterval(syncButton.t);status('Kein neuer Stand gefunden. Entweder hat sich nichts geändert, oder der Abgleich läuft noch.')}},15000)};
+ const row=document.createElement('div');row.className='syncrow';row.id='syncrow';row.append(a);$('status').after(row,hint);
+}
 async function boot(){
  let idx=null;
- try{const r=await fetch('progress/index.json',{cache:'no-store'});if(r.ok)idx=await r.json()}catch(e){}
+ try{const r=await fetch('progress/index.json?t='+Date.now(),{cache:'no-store'});if(r.ok)idx=await r.json()}catch(e){}
  if(!idx||!Array.isArray(idx.people)||!idx.people.length){
   const saved=ls.get('spn.key','');
   if(saved){$('remember').checked=true;$('forget').hidden=false;$('key').placeholder='Schlüssel gespeichert';sync(saved)}
@@ -330,18 +345,19 @@ async function boot(){
  document.title='Supernatural Achievements · '+me.name;
  $('form').hidden=true;document.querySelector('.sync details').hidden=true;
  try{
-  const r=await fetch('progress/'+encodeURIComponent(me.id)+'.json',{cache:'no-store'});
+  const r=await fetch('progress/'+encodeURIComponent(me.id)+'.json?t='+Date.now(),{cache:'no-store'});
   if(!r.ok)throw 0;
-  const j=await r.json();
+  lastText=await r.text();const j=JSON.parse(lastText);
   synced=new Set((j.episodes||[]).map(String));ls.set(P+'synced',[...synced]);extra=j;
   const neu=settle();fresh=new Set(neu);render();
   status('Automatisch mit Refract abgeglichen: '+synced.size+' Folgen gesehen.');
   if(neu.length)toast(neu.length===1?'1 neues Achievement freigeschaltet!':neu.length+' neue Achievements freigeschaltet!');
  }catch(e){settle();status('Der Fortschritt konnte gerade nicht geladen werden.',true)}
+ syncButton(me);
  const mb=document.createElement('button');mb.type='button';mb.textContent=manualMode?'Abhaken beenden':'Selbst abhaken';mb.style.marginTop='10px';
  mb.onclick=()=>{manualMode=!manualMode;ls.set('spn.manualMode',manualMode);mb.textContent=manualMode?'Abhaken beenden':'Selbst abhaken';render()};
- $('status').after(mb);
- if(idx.people.length>1){const a=document.createElement('a');a.href='#';a.textContent='Alle Jäger ansehen';a.className='type';a.style.cssText='display:inline-block;margin:10px 0 0 16px;color:var(--brass)';$('status').after(a)}
+ if($('syncrow'))$('syncrow').append(mb);else $('status').after(mb);
+ if(idx.people.length>1){const a=document.createElement('a');a.href='#';a.textContent='Alle Jäger ansehen';a.className='type';a.style.cssText='display:inline-block;margin:10px 0 0;color:var(--brass)';$('status').after(a)}
 }
 addEventListener('hashchange',()=>location.reload());
 boot();
