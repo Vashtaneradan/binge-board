@@ -33,16 +33,22 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 .stats{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:22px}
 .stat b{display:block;font:900 clamp(34px,6vw,52px)/1 Cinzel,serif;color:#f1e9d6}
 .stat small{color:var(--mute);font-size:15px}
+.rank{margin:16px 0 0;font-size:16px;color:#cfc6b2}.rank b{font:900 22px Cinzel,serif;color:var(--brass);margin-right:8px}
 .roadlbl{margin:28px 0 4px;font-size:14px;color:var(--mute)}
 .drive{position:relative;height:64px}
 .car{position:absolute;bottom:-6px;left:calc((100% - 150px) * var(--p,0));width:150px;transition:left 1.4s cubic-bezier(.3,.7,.2,1)}
 .impala{display:block;width:150px;height:auto;overflow:visible;filter:drop-shadow(0 4px 6px #000)}
 .pct{position:absolute;left:0;right:0;top:-18px;text-align:center;font-size:14px;color:var(--brass)}
 @media(max-width:600px){.car,.impala{width:110px}.car{left:calc((100% - 110px) * var(--p,0))}}
-.road{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;background:#161615;padding:6px;border-radius:4px;box-shadow:inset 0 0 0 1px #2a2825}
-.seg{background:repeating-linear-gradient(90deg,transparent 0 40%,#d9c58a 40% 60%,transparent 60% 100%) center bottom 5px/100% 2px no-repeat,#232321;height:44px;border-radius:2px;position:relative;overflow:hidden}
-.seg i{position:absolute;inset:auto 0 0 0;background:linear-gradient(180deg,#d8222e,#7c0b12);transition:height .8s}
-.seg span{position:absolute;inset:0;display:grid;place-items:center;font:13px "Special Elite",monospace;color:#f1e9d6;text-shadow:0 1px 2px #000}
+.road{position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;background:#2d2d2b;padding:7px 0;border-block:3px solid #d8d3c4;box-shadow:0 6px 18px #000a}
+.road::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:repeating-linear-gradient(90deg,#e7c04a 0 18px,transparent 18px 36px);pointer-events:none}
+.seg{position:relative;height:34px;border:0;padding:0;min-height:0;border-radius:0;background:#3a3a37;cursor:pointer;overflow:hidden}
+.seg:hover{filter:brightness(1.35)}
+.seg i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#9e111b,#d8222e);opacity:.85;transition:width .8s}
+.miles{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;margin-top:6px}
+.miles button{min-height:28px;padding:0;border:0;background:none;color:#b9b2a2;font:13px "Special Elite",monospace;cursor:pointer}
+.miles button.full{color:var(--red)}
+.miles button:hover{color:#f1e9d6}
 .next{margin-top:16px;font-size:16px;color:#cfc6b2}
 .next b{color:var(--brass);font-weight:400}
 </style>
@@ -56,19 +62,22 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
    <g stroke-width="2"><path d="M0-150v-14M106-106l10-10M150 0h14M106 106l10 10M0 150v14M-106 106l-10 10M-150 0h-14M-106-106l-10-10"/></g>
    <g font-family="serif" font-size="16" fill="#b3121d" fill-opacity=".6" stroke="none" text-anchor="middle"><text y="-134">ᚦ</text><text x="134" y="6">ᛉ</text><text y="146">ᛟ</text><text x="-134" y="6">ᚱ</text></g>
   </g>
-  <path d="M0 420 L520 300 L680 300 L1200 420Z" fill="#0a0a09"/>
-  <path class="lane" d="M600 304 L600 420" stroke="#d9c58a" stroke-width="5" stroke-dasharray="18 22" opacity=".5"/>
  </svg>
  <div class="wrap">
   <p class="kicker type">Hunter's Journal</p>
   <h1>Supernatural<span>Achievements</span></h1>
+  <p class="rank type" id="rank"></p>
   <div class="stats">
    <div class="stat"><b id="achCount">0</b><small id="achOf" class="type">Achievements</small></div>
    <div class="stat"><b id="epCount">0</b><small class="type">von 327 Folgen gesehen</small></div>
+   <div class="stat" id="hrsBox" hidden><b id="hrs">0</b><small class="type">Stunden gejagt</small></div>
+   <div class="stat" id="leftBox" hidden><b id="left">0</b><small class="type">Stunden bis zum Ende</small></div>
+   <div class="stat" id="rewBox" hidden><b id="rew">0</b><small class="type">Folgen nochmal geschaut</small></div>
   </div>
   <p class="roadlbl type">Der Weg durch 15 Staffeln</p>
   <div class="drive" id="drive"><div class="car" id="car"><span class="pct type" id="pct">0 %</span><svg class="impala" viewBox="0 0 240 66" aria-hidden="true"><defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M234 36 L320 22 L320 56 Z" fill="url(#beam)"/><path d="M8 46 L10 37 Q12 32 22 31 L60 29 L82 14 Q87 11 95 11 L150 11 Q158 11 164 15 L188 29 L222 31 Q232 32 234 38 L236 46 Q236 50 230 50 L206 50 A18 18 0 0 0 170 50 L72 50 A18 18 0 0 0 36 50 L14 50 Q8 50 8 46Z" fill="#050505" stroke="#3a3a38" stroke-width="1.2"/><path d="M90 15 L122 15 L122 28 L70 28Z M128 15 L150 15 Q156 15 160 18 L178 28 L128 28Z" fill="#1d2326" stroke="#6d6d68" stroke-width="1"/><path d="M14 39 H230" stroke="#9c9c96" stroke-width="1.4"/><circle cx="54" cy="50" r="13" fill="#111"/><circle cx="54" cy="50" r="6" fill="#8d8d88"/><circle cx="188" cy="50" r="13" fill="#111"/><circle cx="188" cy="50" r="6" fill="#8d8d88"/><rect x="229" y="34" width="6" height="5" rx="1" fill="#ffe9a8"/><rect x="8" y="36" width="5" height="6" rx="1" fill="#c8202f"/></svg></div></div>
   <div class="road" id="road" aria-label="Fortschritt je Staffel"></div>
+  <div class="miles" id="miles"></div>
   <p class="next type" id="next"></p>
  </div>
 </header>
@@ -103,7 +112,8 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 <style>
 main{padding:20px 0 70px}
 .season{margin-top:40px}
-.season h2{font-size:30px;color:#f1e9d6;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:10px;border-bottom:1px solid #2f2c27}
+.season{scroll-margin-top:16px}
+.season h2{font-size:30px;color:#f1e9d6;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:16px;background:radial-gradient(circle,#efeadf 0 1.1px,transparent 1.7px) 0 calc(100% - 3px)/6px 5px repeat-x,radial-gradient(circle,#cdc7ba 0 .9px,transparent 1.5px) 3px calc(100% - 1px)/7px 4px repeat-x,radial-gradient(circle,#ffffff 0 .7px,transparent 1.2px) 1px calc(100% - 6px)/9px 4px repeat-x}
 .season h2 small{font:15px "Special Elite",monospace;color:var(--mute);letter-spacing:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
 .card{position:relative;padding:18px 16px 16px;display:flex;flex-direction:column;gap:6px;border-radius:2px}
@@ -154,6 +164,9 @@ let known=new Set(ls.get(P+'unlocked',[])), fresh=new Set();
 let manualMode=ls.get('spn.manualMode',false);
 const ACH=[...EPS.map(a=>({...a,id:a.s+'-'+a.e})),...SEASONS.map((n,i)=>({s:i+1,e:999,season:true,id:'S'+(i+1),c:'Staffel',n:'Staffel '+(i+1)+' komplett'}))].sort((a,b)=>a.s-b.s||a.e-b.e);
 
+const RANKS=[[0,'Zivilist'],[1,'Neuling'],[33,'Lehrling'],[82,'Jäger'],[164,'Erfahrener Jäger'],[245,'Veteran'],[327,'Legende']];
+const rankOf=n=>{let r=0;RANKS.forEach((x,i)=>{if(n>=x[0])r=i});return r};
+let extra={};
 const seen=()=>new Set([...synced,...manual]);
 const count=(w,s)=>{let n=0;for(let e=1;e<=SEASONS[s-1];e++)if(w.has(s+'-'+e))n++;return n};
 const isOpen=(a,w)=>a.season?count(w,a.s)===SEASONS[a.s-1]:w.has(a.id);
@@ -181,14 +194,23 @@ function render(){
  $('achCount').textContent=openIds.length;
  $('achOf').textContent='von '+ACH.length+' Achievements';
  $('epCount').textContent=w.size;
+ const rk=rankOf(w.size),nx2=RANKS[rk+1];
+ $('rank').innerHTML='<b>'+esc(RANKS[rk][1])+'</b>'+(nx2?'noch '+(nx2[0]-w.size)+' '+(nx2[0]-w.size===1?'Folge':'Folgen')+' bis '+esc(nx2[1]):'Höchster Rang erreicht');
+ const ns=synced.size;
+ if(extra.minutes&&ns){
+  $('hrs').textContent=Math.round((extra.minutes+(extra.rewatchMinutes||0))/60);$('hrsBox').hidden=false;
+  const lh=Math.round((327-w.size)*(extra.minutes/ns)/60);$('left').textContent=lh;$('leftBox').hidden=w.size>=327;
+  $('rew').textContent=extra.rewatches||0;$('rewBox').hidden=!extra.rewatches;
+ }
  const pc=w.size/327;$('car').style.setProperty('--p',pc);$('pct').textContent=Math.round(pc*100)+' %';
- $('road').innerHTML=SEASONS.map((n,i)=>{const c=count(w,i+1);return '<div class="seg" title="Staffel '+(i+1)+': '+c+' von '+n+'"><i style="height:'+(c/n*100)+'%"></i><span>'+(i+1)+'</span></div>'}).join('');
+ $('road').innerHTML=SEASONS.map((n,i)=>{const c=count(w,i+1);return '<button class="seg" data-go="'+(i+1)+'" title="Staffel '+(i+1)+': '+c+' von '+n+' Folgen" aria-label="Zu Staffel '+(i+1)+' springen"><i style="width:'+(c/n*100)+'%"></i></button>'}).join('');
+ $('miles').innerHTML=SEASONS.map((n,i)=>'<button data-go="'+(i+1)+'"'+(count(w,i+1)===n?' class="full"':'')+' aria-label="Zu Staffel '+(i+1)+' springen">'+(i+1)+'</button>').join('');
  const nx=ACH.find(a=>!isOpen(a,w));
  $('next').textContent=nx?'Nächster Auftrag: '+(nx.season?'Staffel '+nx.s+' abschließen':'S'+nx.s+' · E'+nx.e+' – '+nx.n):'Alles freigeschaltet. Carry on!';
  let h='';
  for(let s=1;s<=15;s++){
   const items=ACH.filter(a=>a.s===s);
-  h+='<section class="season"><h2>Staffel '+s+' <small>'+count(w,s)+' von '+SEASONS[s-1]+' Folgen · '+items.filter(a=>isOpen(a,w)).length+' von '+items.length+' Achievements</small></h2><div class="grid">'+items.map(a=>card(a,w)).join('')+'</div></section>';
+  h+='<section class="season" id="staffel-'+s+'"><h2>Staffel '+s+' <small>'+count(w,s)+' von '+SEASONS[s-1]+' Folgen · '+items.filter(a=>isOpen(a,w)).length+' von '+items.length+' Achievements</small></h2><div class="grid">'+items.map(a=>card(a,w)).join('')+'</div></section>';
  }
  $('list').innerHTML=h;
  $('manualBtn').textContent=manualMode?'Abhaken beenden':'Selbst abhaken';
@@ -197,6 +219,8 @@ function render(){
 
 function settle(){
  const openIds=render();
+ const rk=rankOf(seen().size),was=ls.get(P+'rank',null);ls.set(P+'rank',rk);
+ if(was!==null&&rk>was)setTimeout(()=>toast('Neuer Rang: '+RANKS[rk][1]+'!'),5200);
  const neu=openIds.filter(id=>!known.has(id));
  known=new Set(openIds);ls.set(P+'unlocked',openIds);
  return neu;
@@ -240,6 +264,8 @@ $('form').addEventListener('submit',e=>{
  sync(key);
 });
 $('forget').addEventListener('click',()=>{ls.del('spn.key');$('forget').hidden=true;$('remember').checked=false;$('key').placeholder='Refract-Schlüssel (rfk_…)';status('Schlüssel gelöscht.')});
+const go=e=>{const b=e.target.closest('[data-go]');if(!b)return;const el=document.getElementById('staffel-'+b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+$('road').addEventListener('click',go);$('miles').addEventListener('click',go);
 $('manualBtn').addEventListener('click',()=>{manualMode=!manualMode;ls.set('spn.manualMode',manualMode);render()});
 $('list').addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -281,9 +307,9 @@ async function boot(){
   const r=await fetch('progress/'+encodeURIComponent(me.id)+'.json',{cache:'no-store'});
   if(!r.ok)throw 0;
   const j=await r.json();
-  synced=new Set((j.episodes||[]).map(String));ls.set(P+'synced',[...synced]);
+  synced=new Set((j.episodes||[]).map(String));ls.set(P+'synced',[...synced]);extra=j;
   const neu=settle();fresh=new Set(neu);render();
-  status('Automatisch mit Refract abgeglichen'+(j.updated?' am '+fmt(j.updated):'')+': '+synced.size+' Folgen gesehen.');
+  status('Automatisch mit Refract abgeglichen: '+synced.size+' Folgen gesehen.');
   if(neu.length)toast(neu.length===1?'1 neues Achievement freigeschaltet!':neu.length+' neue Achievements freigeschaltet!');
  }catch(e){settle();status('Der Fortschritt konnte gerade nicht geladen werden.',true)}
  const mb=document.createElement('button');mb.type='button';mb.textContent=manualMode?'Abhaken beenden':'Selbst abhaken';mb.style.marginTop='10px';

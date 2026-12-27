@@ -1,13 +1,17 @@
 // Refract sync for the Supernatural achievement board.
 //
 //   node scripts/sync.mjs fetch   Needs PERSON (for example ANDI) and REFRACT_KEY.
-//                                 Writes out/<id>.json with the watched episodes.
-//   node scripts/sync.mjs merge   Copies changed files from out/ to progress/
-//                                 and writes progress/index.json for all people in people.json.
-import { mkdir, readFile, readdir, writeFile } from "node:fs/promises";
+//                                 Writes out/<id>.json.
+//   node scripts/sync.mjs build   Builds the site in _site/: index.html, and in
+//                                 _site/progress/ one file per person and index.json.
+//
+// Privacy: the files hold no dates or times, and the logs show no counts.
+// So nobody can see from the site or the repository when someone watched.
+import { copyFile, mkdir, readFile, readdir, writeFile } from "node:fs/promises";
 
 const API = "https://getrefract.app/v1/history/episodes";
 const TMDB = 1622; // Supernatural
+const RUNTIME = 42; // minutes, when Refract has no runtime for an episode
 
 const toId = (raw) => raw.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 const toName = (raw) =>
@@ -26,8 +30,8 @@ const byEpisode = (a, b) => {
   return as - bs || ae - be;
 };
 
-async function fetchEpisodes(key) {
-  const seen = new Set();
+async function fetchProgress(key) {
+  const seen = new Map();
   let cursor = null;
   do {
     const url = new URL(API);
@@ -44,12 +48,22 @@ async function fetchEpisodes(key) {
     const page = await res.json();
     for (const w of page.data ?? []) {
       if (w.show?.type === "show" && Number(w.show?.ids?.tmdb) === TMDB && w.episode?.season > 0) {
-        seen.add(`${w.episode.season}-${w.episode.number}`);
+        seen.set(`${w.episode.season}-${w.episode.number}`, {
+          runtime: w.runtime_minutes || RUNTIME,
+          rewatches: w.rewatch_count || 0,
+        });
       }
     }
     cursor = page.has_more ? page.next_cursor : null;
   } while (cursor);
-  return [...seen].sort(byEpisode);
+
+  let minutes = 0, rewatches = 0, rewatchMinutes = 0;
+  for (const { runtime, rewatches: r } of seen.values()) {
+    minutes += runtime;
+    rewatches += r;
+    rewatchMinutes += runtime * r;
+  }
+  return { episodes: [...seen.keys()].sort(byEpisode), minutes, rewatches, rewatchMinutes };
 }
 
 async function fetchOne() {
@@ -58,15 +72,28 @@ async function fetchOne() {
   if (!person) throw new Error("PERSON is missing.");
   if (!key) throw new Error(`The secret REFRACT_KEY_${person} is missing.`);
   if (!key.startsWith("rfk_")) throw new Error(`The secret REFRACT_KEY_${person} does not start with rfk_.`);
-  const episodes = await fetchEpisodes(key);
+  const progress = await fetchProgress(key);
   await mkdir("out", { recursive: true });
-  await writeFile(`out/${toId(person)}.json`, JSON.stringify({ episodes }) + "\n");
-  console.log(`${toName(person)}: ${episodes.length} episodes.`);
+  await writeFile(`out/${toId(person)}.json`, JSON.stringify(progress) + "\n");
+  console.log(`${toName(person)}: done.`);
 }
 
-async function merge() {
+// The state that is live now, for a person whose fetch failed.
+async function liveState(id) {
+  const base = process.env.SITE_URL;
+  if (!base) return null;
+  try {
+    const res = await fetch(new URL(`progress/${id}.json`, base), { cache: "no-store" });
+    return res.ok ? await res.json() : null;
+  } catch {
+    return null;
+  }
+}
+
+async function build() {
   const people = await readJson("people.json", []);
-  await mkdir("progress", { recursive: true });
+  await mkdir("_site/progress", { recursive: true });
+  await copyFile("index.html", "_site/index.html");
   let fetched = [];
   try {
     fetched = await readdir("out");
@@ -74,32 +101,23 @@ async function merge() {
   const index = [];
   for (const raw of people) {
     const id = toId(raw);
-    const file = `progress/${id}.json`;
-    const old = await readJson(file, null);
-    let episodes = old?.episodes ?? null;
-    if (fetched.includes(`${id}.json`)) {
-      const now = (await readJson(`out/${id}.json`, { episodes: [] })).episodes;
-      if (JSON.stringify(now) !== JSON.stringify(episodes)) {
-        await writeFile(file, JSON.stringify({ updated: new Date().toISOString(), episodes: now }, null, 1) + "\n");
-        console.log(`${toName(raw)}: updated to ${now.length} episodes.`);
-      }
-      episodes = now;
-    } else {
-      console.log(`${toName(raw)}: no new data, keeping the last known state.`);
+    let state = fetched.includes(`${id}.json`) ? await readJson(`out/${id}.json`, null) : null;
+    if (!state) {
+      state = await liveState(id);
+      console.log(`${toName(raw)}: no new data, ${state ? "keeping the live state" : "no live state"}.`);
     }
-    if (episodes) index.push({ id, name: toName(raw), episodes: episodes.length });
+    if (!state) continue;
+    await writeFile(`_site/progress/${id}.json`, JSON.stringify(state) + "\n");
+    index.push({ id, name: toName(raw), episodes: state.episodes.length });
   }
-  const oldIndex = await readJson("progress/index.json", { people: [] });
-  if (JSON.stringify(oldIndex.people) !== JSON.stringify(index)) {
-    await writeFile("progress/index.json", JSON.stringify({ people: index }, null, 1) + "\n");
-  }
+  await writeFile("_site/progress/index.json", JSON.stringify({ people: index }) + "\n");
 }
 
 const mode = process.argv[2];
 try {
   if (mode === "fetch") await fetchOne();
-  else if (mode === "merge") await merge();
-  else throw new Error("Use: node scripts/sync.mjs fetch|merge");
+  else if (mode === "build") await build();
+  else throw new Error("Use: node scripts/sync.mjs fetch|build");
 } catch (e) {
   console.error(e.message);
   process.exit(1);

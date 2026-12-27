@@ -3,13 +3,15 @@ name: Refract sync
 on:
   schedule:
     - cron: "23 */3 * * *" # every 3 hours
+  push:
+    branches: [main] # publish changes to the board at once
   workflow_dispatch: # "Run workflow" button for an instant sync
 
 permissions:
-  contents: write
+  contents: read
 
 concurrency:
-  group: refract-sync
+  group: pages
   cancel-in-progress: false
 
 jobs:
@@ -46,10 +48,16 @@ jobs:
           path: out/
           retention-days: 1
 
-  commit:
+  deploy:
     needs: fetch
     if: ${{ !cancelled() }}
     runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -61,14 +69,13 @@ jobs:
           pattern: progress-*
           path: out/
           merge-multiple: true
-      - name: Merge progress
-        run: node scripts/sync.mjs merge
-      - name: Commit progress if it changed
-        run: |
-          if [ -n "$(git status --porcelain progress)" ]; then
-            git config user.name "github-actions[bot]"
-            git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
-            git add progress
-            git commit -m "Update watch progress"
-            git push
-          fi
+      - name: Build the site
+        run: node scripts/sync.mjs build
+        env:
+          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: deployment
+        uses: actions/deploy-pages@v4
