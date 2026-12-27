@@ -116,6 +116,19 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 main{padding:20px 0 70px}
 .season{margin-top:40px}
 .season{scroll-margin-top:16px}
+.fold{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;width:100%}
+.fold:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
+.chev{display:inline-block;width:12px;height:12px;border-right:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s;flex:none;align-self:center}
+.season.closed .chev{transform:rotate(-45deg)}
+.season.closed .grid,.season.closed .sprog.rw{display:none}
+.allrow{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
+.allrow button{min-height:36px;font-size:14px;padding:0 12px;background:transparent}
+.totop{position:fixed;right:16px;bottom:18px;z-index:5;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 14px 6px 8px;border-radius:26px;border:1px solid #4a463d;background:#151513ee;color:var(--ink);font:13px/1.15 "Special Elite",monospace;text-align:left;box-shadow:0 6px 18px #000a}
+.totop[hidden]{display:none}
+.totop{overflow:hidden}
+.totop .up{width:10px;height:10px;border-left:3px solid var(--brass);border-top:3px solid var(--brass);transform:rotate(45deg);margin:4px 2px 0 6px;flex:none}
+.totop svg{width:48px;height:14px;flex:none;transition:transform .35s ease-in}
+.totop.go svg{transform:translateX(70px)}
 .sprog{display:flex;align-items:center;gap:14px;margin-top:14px}
 .sprog+.sprog{margin-top:8px}
 .sprog span{flex:none;width:10.5em;text-align:right;font:14px "Special Elite",monospace;color:var(--mute)}
@@ -124,6 +137,7 @@ main{padding:20px 0 70px}
 .sprog.rw .sbar{height:7px}
 .sprog.rw .sbar i{background:linear-gradient(90deg,#8a6a2a,var(--brass))}
 .sprog.rw span{color:var(--brass)}
+.sprog b{font-weight:400}.sprog .sm{display:none}
 .season h2{font-size:30px;color:#f1e9d6;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:16px;background:radial-gradient(circle,#efeadf 0 1.1px,transparent 1.7px) 0 calc(100% - 3px)/6px 5px repeat-x,radial-gradient(circle,#cdc7ba 0 .9px,transparent 1.5px) 3px calc(100% - 1px)/7px 4px repeat-x,radial-gradient(circle,#ffffff 0 .7px,transparent 1.2px) 1px calc(100% - 6px)/9px 4px repeat-x}
 .season h2 small{font:15px "Special Elite",monospace;color:var(--mute);letter-spacing:0}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
@@ -161,6 +175,49 @@ footer .blade{position:absolute;width:26px;height:132px;top:-46px}
 .card.open button{background:transparent;color:var(--pink);border-color:#9c8c6c}
 @keyframes burn{0%{box-shadow:0 0 0 0 #ff3b2f,0 0 60px 20px #ff3b2f;filter:brightness(1.6)}100%{box-shadow:0 8px 20px #0008;filter:none}}
 .card.person{text-decoration:none}.pbar{display:block;height:8px;background:#0003;border-radius:4px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--red)}
+@media(max-width:600px){
+ body{font-size:16px}
+ header{padding:26px 0 22px}
+ header .hole{display:none}
+ .rank{font-size:14px}.rank b{font-size:19px}.rank svg{width:42px}
+ .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:16px}
+ .stat b{font-size:28px}
+ .stat small{display:block;font-size:12px;line-height:1.25;margin-top:2px}
+ .roadlbl{margin-top:20px}
+ .seg{height:26px}
+ .miles button{font-size:11px;min-height:26px}
+ .next{font-size:14px}
+ .sprog .lg{display:none!important}.sprog .sm{display:inline!important}
+ .sync{padding:12px 0}
+ .sync p{font-size:14px}
+ .sync .hint{display:none}
+ .season h2{font-size:23px;padding-bottom:12px}
+ .fold{gap:8px}
+ .season h2 small{font-size:12px}
+ .sprog{gap:10px;margin-top:10px}
+ .sprog span{width:auto;min-width:5.5em;font-size:12px;white-space:nowrap}
+ .season{margin-top:18px}
+ .season.closed h2{padding-bottom:10px}
+ .season.closed .sprog{margin-top:8px}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;row-gap:22px;margin-top:14px}
+ .card{padding:14px 10px 12px;gap:4px}
+ .card h3{font-size:16px}
+ .card p{font-size:14px;line-height:1.35}
+ .card .ep,.card.open .name{font-size:12px}
+ .chip{font-size:11px;padding:3px 6px 2px;min-height:18px}
+ .card .badge{font-size:11px;padding:3px 5px 2px;top:8px;right:6px}
+ .card .lock{top:10px;right:10px;width:16px;height:16px}
+ .card .seal{width:34px;height:34px;font-size:12px;bottom:-14px;right:8px}
+ .card .bh{width:32px;height:32px;right:-12px}
+ .coffee{width:70px;height:70px}
+ .card.open,.card.open:nth-child(even){transform:none}
+ .card.open::before{width:46px;margin-left:-23px;height:14px;top:-7px}
+ .card button{font-size:12px;min-height:32px;padding:0 10px}
+ .allrow button{font-size:12px}
+ .totop{right:12px;bottom:12px;padding:6px 10px 6px 6px}
+ .totop .lbl{display:none}
+ .totop{padding:6px 12px 6px 8px}
+}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--red);color:#fff;padding:12px 20px;font:16px "Special Elite",monospace;box-shadow:0 6px 30px #b3121d88;max-width:calc(100% - 32px)}
 footer{margin-top:20px;padding:40px 20px 56px;text-align:center;color:var(--mute);font-size:15px;background:linear-gradient(180deg,transparent,#160f0c)}
 footer .park{width:min(260px,70vw);margin:0 auto 10px;display:block}
@@ -169,6 +226,7 @@ footer p{margin:4px 0}
 </style>
 <main class="wrap" id="list"></main>
 <footer><div class="park"><svg class="impala" style="width:100%" viewBox="0 0 240 66" aria-hidden="true"><defs><linearGradient id="beam2" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M234 36 L320 22 L320 56 Z" fill="url(#beam2)"/><path d="M8 46 L10 37 Q12 32 22 31 L60 29 L82 14 Q87 11 95 11 L150 11 Q158 11 164 15 L188 29 L222 31 Q232 32 234 38 L236 46 Q236 50 230 50 L206 50 A18 18 0 0 0 170 50 L72 50 A18 18 0 0 0 36 50 L14 50 Q8 50 8 46Z" fill="#050505" stroke="#3a3a38" stroke-width="1.2"/><path d="M90 15 L122 15 L122 28 L70 28Z M128 15 L150 15 Q156 15 160 18 L178 28 L128 28Z" fill="#1d2326" stroke="#6d6d68" stroke-width="1"/><path d="M14 39 H230" stroke="#9c9c96" stroke-width="1.4"/><circle cx="54" cy="50" r="13" fill="#111"/><circle cx="54" cy="50" r="6" fill="#8d8d88"/><circle cx="188" cy="50" r="13" fill="#111"/><circle cx="188" cy="50" r="6" fill="#8d8d88"/><rect x="229" y="34" width="6" height="5" rx="1" fill="#ffe9a8"/><rect x="8" y="36" width="5" height="6" rx="1" fill="#c8202f"/></svg></div><p class="type">Ende der Straße? Noch nicht. Weiterfahren.</p><p class="type" style="font-size:13px">Der Fortschritt kommt alle 3 Stunden frisch aus Refract.</p></footer>
+<button class="totop" id="totop" aria-label="Zurück nach oben" title="Zurück auf die Straße" hidden><span class="up" aria-hidden="true"></span><svg viewBox="0 0 240 66" aria-hidden="true"><path d="M8 46 L10 37 Q12 32 22 31 L60 29 L82 14 Q87 11 95 11 L150 11 Q158 11 164 15 L188 29 L222 31 Q232 32 234 38 L236 46 Q236 50 230 50 L206 50 A18 18 0 0 0 170 50 L72 50 A18 18 0 0 0 36 50 L14 50 Q8 50 8 46Z" fill="#050505" stroke="#8d8a80" stroke-width="3"/><path d="M90 15 L122 15 L122 28 L70 28Z M128 15 L150 15 Q156 15 160 18 L178 28 L128 28Z" fill="#3a4448"/><circle cx="54" cy="50" r="13" fill="#2a2a28"/><circle cx="188" cy="50" r="13" fill="#2a2a28"/><rect x="228" y="34" width="8" height="6" fill="#ffe9a8"/></svg><span class="lbl">Zurück auf<br>die Straße</span></button>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -198,6 +256,7 @@ const STAR='<span class="badge">Erledigt</span>';
 
 const againOf=a=>{const g=extra.again;if(!g)return 0;if(!a.season)return g[a.id]||0;let m=Infinity;for(let e=1;e<=SEASONS[a.s-1];e++)m=Math.min(m,g[a.s+'-'+e]||0);return m};
 let freshAgain=new Set();
+let fold={};
 const hsh=s=>{let h=7;for(const c of s)h=(h*31+c.charCodeAt(0))>>>0;return h};
 function deco(a,open){
  const h=hsh(a.id);let d='';
@@ -240,14 +299,15 @@ function render(){
  $('miles').innerHTML=SEASONS.map((n,i)=>'<button data-go="'+(i+1)+'"'+(count(w,i+1)===n?' class="full"':'')+' aria-label="Zu Staffel '+(i+1)+' springen">'+(i+1)+'</button>').join('');
  const nx=ACH.find(a=>!isOpen(a,w));
  $('next').textContent=nx?'Nächster Auftrag: '+(nx.season?'Staffel '+nx.s+' abschließen':'S'+nx.s+' · E'+nx.e+' – '+nx.n):'Alles freigeschaltet. Carry on!';
- let h='';
+ let h='<div class="allrow type"><button data-all="open">Alle aufklappen</button><button data-all="close">Alle zuklappen</button></div>';
  for(let s=1;s<=15;s++){
   const items=ACH.filter(a=>a.s===s);
   const n=SEASONS[s-1],c=count(w,s);let rw=0;if(extra.again)for(let e=1;e<=n;e++)if(extra.again[s+'-'+e])rw++;
-  h+='<section class="season" id="staffel-'+s+'"><h2>Staffel '+s+' <small>'+items.filter(a=>isOpen(a,w)).length+' von '+items.length+' Achievements</small></h2>'
+  const allOpen=items.every(a=>isOpen(a,w)),closed=s in fold?fold[s]:(allOpen&&c===n);
+  h+='<section class="season'+(closed?' closed':'')+'" id="staffel-'+s+'"><h2><button class="fold" data-fold="'+s+'" aria-expanded="'+!closed+'" aria-controls="grid-'+s+'"><span class="chev" aria-hidden="true"></span>Staffel '+s+' <small>'+items.filter(a=>isOpen(a,w)).length+' von '+items.length+' Achievements</small></button></h2>'
    +'<div class="sprog"><div class="sbar" role="progressbar" aria-label="Staffel '+s+' gesehen" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+c+'"><i style="width:'+(c/n*100)+'%"></i></div><span>'+c+' von '+n+' Folgen</span></div>'
    +(extra.rewatches?'<div class="sprog rw"><div class="sbar" role="progressbar" aria-label="Staffel '+s+' nochmal geschaut" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+rw+'"><i style="width:'+(rw/n*100)+'%"></i></div><span>Rewatch '+rw+' von '+n+'</span></div>':'')
-   +'<div class="grid">'+items.map(a=>card(a,w)).join('')+'</div></section>';
+   +'<div class="grid" id="grid-'+s+'">'+items.map(a=>card(a,w)).join('')+'</div></section>';
  }
  $('list').innerHTML=h;
  $('manualBtn').textContent=manualMode?'Abhaken beenden':'Selbst abhaken';
@@ -274,10 +334,14 @@ function settle(){
 function toast(msg){const t=$('toast');t.textContent=msg;t.hidden=false;clearTimeout(toast.t);toast.t=setTimeout(()=>t.hidden=true,5000)}
 function status(msg,err){const s=$('status');s.textContent=msg;s.className=err?'err':''}
 
-const go=e=>{const b=e.target.closest('[data-go]');if(!b)return;const el=document.getElementById('staffel-'+b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
+const setFold=(s,closed)=>{fold[s]=closed;ls.set(P+'fold',fold);const sec=$('staffel-'+s);if(!sec)return;sec.classList.toggle('closed',closed);sec.querySelector('.fold').setAttribute('aria-expanded',String(!closed))};
+const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
+const go=e=>{const b=e.target.closest('[data-go]');if(!b)return;setFold(+b.dataset.go,false);const el=document.getElementById('staffel-'+b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
 $('road').addEventListener('click',go);$('miles').addEventListener('click',go);
 $('manualBtn').addEventListener('click',()=>{manualMode=!manualMode;ls.set('spn.manualMode',manualMode);render()});
 $('list').addEventListener('click',e=>{
+ const f=e.target.closest('[data-fold]');if(f){const s=+f.dataset.fold;setFold(s,!$('staffel-'+s).classList.contains('closed'));return}
+ const all=e.target.closest('[data-all]');if(all){const c=all.dataset.all==='close';for(let s=1;s<=15;s++)setFold(s,c);return}
  const b=e.target.closest('button');if(!b)return;
  if(b.dataset.mark)manual.add(b.dataset.mark);
  if(b.dataset.unmark)manual.delete(b.dataset.unmark);
@@ -319,7 +383,7 @@ async function boot(){
  if(!me&&idx.people.length===1)me=idx.people[0];
  if(!me){picker(idx);return}
  P='spn.'+me.id+'.';
- synced=new Set(ls.get(P+'synced',[]));manual=new Set(ls.get(P+'manual',[]));known=new Set(ls.get(P+'unlocked',[]));
+ synced=new Set(ls.get(P+'synced',[]));manual=new Set(ls.get(P+'manual',[]));known=new Set(ls.get(P+'unlocked',[]));fold=ls.get(P+'fold',{});
  document.querySelector('.kicker').textContent="Hunter's Journal von "+me.name;
  document.title='Supernatural Achievements · '+me.name;
  $('form').hidden=true;
@@ -339,6 +403,8 @@ async function boot(){
  if(idx.people.length>1){const a=document.createElement('a');a.href='#';a.textContent='Alle Jäger ansehen';a.className='type';a.style.cssText='display:inline-block;margin:10px 0 0;color:var(--brass)';$('status').after(a)}
 }
 addEventListener('hashchange',()=>location.reload());
+{const tb=$('totop');let on=false;addEventListener('scroll',()=>{const v=scrollY>900;if(v!==on){on=v;tb.hidden=!v}},{passive:true});
+ tb.addEventListener('click',()=>{tb.classList.add('go');setTimeout(()=>{scrollTo({top:0,behavior:smooth()});tb.classList.remove('go')},smooth()==='auto'?0:350)})}
 boot();
 }
 </script>
