@@ -33,7 +33,12 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 .stats{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:22px}
 .stat b{display:block;font:900 clamp(34px,6vw,52px)/1 Cinzel,serif;color:#f1e9d6}
 .stat small{color:var(--mute);font-size:15px}
-.roadlbl{margin:28px 0 8px;font-size:14px;color:var(--mute)}
+.roadlbl{margin:28px 0 4px;font-size:14px;color:var(--mute)}
+.drive{position:relative;height:64px}
+.car{position:absolute;bottom:-6px;left:calc((100% - 150px) * var(--p,0));width:150px;transition:left 1.4s cubic-bezier(.3,.7,.2,1)}
+.impala{display:block;width:150px;height:auto;overflow:visible;filter:drop-shadow(0 4px 6px #000)}
+.pct{position:absolute;left:0;right:0;top:-18px;text-align:center;font-size:14px;color:var(--brass)}
+@media(max-width:600px){.car,.impala{width:110px}.car{left:calc((100% - 110px) * var(--p,0))}}
 .road{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:3px;background:#161615;padding:6px;border-radius:4px;box-shadow:inset 0 0 0 1px #2a2825}
 .seg{background:repeating-linear-gradient(90deg,transparent 0 40%,#d9c58a 40% 60%,transparent 60% 100%) center bottom 5px/100% 2px no-repeat,#232321;height:44px;border-radius:2px;position:relative;overflow:hidden}
 .seg i{position:absolute;inset:auto 0 0 0;background:linear-gradient(180deg,#d8222e,#7c0b12);transition:height .8s}
@@ -62,6 +67,7 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
    <div class="stat"><b id="epCount">0</b><small class="type">von 327 Folgen gesehen</small></div>
   </div>
   <p class="roadlbl type">Der Weg durch 15 Staffeln</p>
+  <div class="drive" id="drive"><div class="car" id="car"><span class="pct type" id="pct">0 %</span><svg class="impala" viewBox="0 0 240 66" aria-hidden="true"><defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M234 36 L320 22 L320 56 Z" fill="url(#beam)"/><path d="M8 46 L10 37 Q12 32 22 31 L60 29 L82 14 Q87 11 95 11 L150 11 Q158 11 164 15 L188 29 L222 31 Q232 32 234 38 L236 46 Q236 50 230 50 L206 50 A18 18 0 0 0 170 50 L72 50 A18 18 0 0 0 36 50 L14 50 Q8 50 8 46Z" fill="#050505" stroke="#3a3a38" stroke-width="1.2"/><path d="M90 15 L122 15 L122 28 L70 28Z M128 15 L150 15 Q156 15 160 18 L178 28 L128 28Z" fill="#1d2326" stroke="#6d6d68" stroke-width="1"/><path d="M14 39 H230" stroke="#9c9c96" stroke-width="1.4"/><circle cx="54" cy="50" r="13" fill="#111"/><circle cx="54" cy="50" r="6" fill="#8d8d88"/><circle cx="188" cy="50" r="13" fill="#111"/><circle cx="188" cy="50" r="6" fill="#8d8d88"/><rect x="229" y="34" width="6" height="5" rx="1" fill="#ffe9a8"/><rect x="8" y="36" width="5" height="6" rx="1" fill="#c8202f"/></svg></div></div>
   <div class="road" id="road" aria-label="Fortschritt je Staffel"></div>
   <p class="next type" id="next"></p>
  </div>
@@ -123,9 +129,13 @@ main{padding:20px 0 70px}
 @keyframes burn{0%{box-shadow:0 0 0 0 #ff3b2f,0 0 60px 20px #ff3b2f;filter:brightness(1.6)}100%{box-shadow:0 8px 20px #0008;filter:none}}
 .card.person{text-decoration:none}.pbar{display:block;height:8px;background:#0003;border-radius:4px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--red)}
 .toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--red);color:#fff;padding:12px 20px;font:16px "Special Elite",monospace;box-shadow:0 6px 30px #b3121d88;max-width:calc(100% - 32px)}
-footer{text-align:center;padding:0 20px 40px;color:#5c584f;font-size:14px}
+footer{margin-top:20px;padding:40px 20px 56px;text-align:center;color:var(--mute);font-size:15px;background:linear-gradient(180deg,transparent,#160f0c)}
+footer .park{width:min(260px,70vw);margin:0 auto 10px;display:block}
+footer .park .beam{display:none}
+footer p{margin:4px 0}
 </style>
 <main class="wrap" id="list"></main>
+<footer><div class="park"><svg class="impala" style="width:100%" viewBox="0 0 240 66" aria-hidden="true"><defs><linearGradient id="beam2" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M234 36 L320 22 L320 56 Z" fill="url(#beam2)"/><path d="M8 46 L10 37 Q12 32 22 31 L60 29 L82 14 Q87 11 95 11 L150 11 Q158 11 164 15 L188 29 L222 31 Q232 32 234 38 L236 46 Q236 50 230 50 L206 50 A18 18 0 0 0 170 50 L72 50 A18 18 0 0 0 36 50 L14 50 Q8 50 8 46Z" fill="#050505" stroke="#3a3a38" stroke-width="1.2"/><path d="M90 15 L122 15 L122 28 L70 28Z M128 15 L150 15 Q156 15 160 18 L178 28 L128 28Z" fill="#1d2326" stroke="#6d6d68" stroke-width="1"/><path d="M14 39 H230" stroke="#9c9c96" stroke-width="1.4"/><circle cx="54" cy="50" r="13" fill="#111"/><circle cx="54" cy="50" r="6" fill="#8d8d88"/><circle cx="188" cy="50" r="13" fill="#111"/><circle cx="188" cy="50" r="6" fill="#8d8d88"/><rect x="229" y="34" width="6" height="5" rx="1" fill="#ffe9a8"/><rect x="8" y="36" width="5" height="6" rx="1" fill="#c8202f"/></svg></div><p class="type">Ende der Straße? Noch nicht. Weiterfahren.</p><p class="type" style="font-size:13px">Der Fortschritt kommt alle 3 Stunden frisch aus Refract.</p></footer>
 <div class="toast" id="toast" hidden></div>
 
 <script>
@@ -171,6 +181,7 @@ function render(){
  $('achCount').textContent=openIds.length;
  $('achOf').textContent='von '+ACH.length+' Achievements';
  $('epCount').textContent=w.size;
+ const pc=w.size/327;$('car').style.setProperty('--p',pc);$('pct').textContent=Math.round(pc*100)+' %';
  $('road').innerHTML=SEASONS.map((n,i)=>{const c=count(w,i+1);return '<div class="seg" title="Staffel '+(i+1)+': '+c+' von '+n+'"><i style="height:'+(c/n*100)+'%"></i><span>'+(i+1)+'</span></div>'}).join('');
  const nx=ACH.find(a=>!isOpen(a,w));
  $('next').textContent=nx?'Nächster Auftrag: '+(nx.season?'Staffel '+nx.s+' abschließen':'S'+nx.s+' · E'+nx.e+' – '+nx.n):'Alles freigeschaltet. Carry on!';
