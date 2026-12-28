@@ -5,7 +5,7 @@ A spoiler-free achievement board for a first watch of Supernatural. The progress
 ## How it works
 
 - `index.html` is the board.
-- Every 3 hours, and after each push to `main`, the workflow `Refract sync` gets the watched episodes of each person from the Refract API. It builds the site with `progress/<name>.json` for each person and `progress/index.json`, and publishes it to GitHub Pages. The progress files are not stored in the repository.
+- Every hour, and after each push to `main`, the workflow `Refract sync` gets the watched episodes of each person from the Refract API. It builds the site with `progress/<name>.json` for each person and `progress/index.json`, and publishes it to GitHub Pages. The progress files are not stored in the repository.
 - The board reads these files. With one person, it shows that person. With more people, it shows a ranking, and each person has a link such as `#andi`.
 - The Refract keys are never in the page or in the repository: only the workflow uses them, as secrets. Each fetch job gets only the secret of its own person.
 

@@ -2,7 +2,7 @@ name: Refract sync
 
 on:
   schedule:
-    - cron: "23 */3 * * *" # every 3 hours
+    - cron: "41 * * * *" # every hour (GitHub may delay or skip scheduled runs)
   push:
     branches: [main] # publish changes to the board at once
   workflow_dispatch: # "Run workflow" button for an instant sync
