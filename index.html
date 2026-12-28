@@ -7,6 +7,10 @@
 <meta name="description" content="Spoilerfreie Achievement-Boards für Serien, mit Fortschritt aus Refract.">
 <meta name="color-scheme" content="dark">
 <meta name="theme-color" content="#050505">
+<script>
+// Old links such as …/#kanti pointed to the Supernatural board. Keep them working.
+if (location.hash.length > 1) location.replace("supernatural/" + location.hash);
+</script>
 <script src="shared/topbar.js"></script>
 <style>
 :root{--bg:#0b0b0a;--ink:#ece8df;--mute:#9a968c}
