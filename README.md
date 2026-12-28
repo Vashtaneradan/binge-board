@@ -9,7 +9,7 @@ Site: https://vashtaneradan.github.io/supernatural-achievements/
 | `index.html` | The start page: choose a series |
 | `shared/topbar.js` | The bar at the top of each page: series and person |
 | `supernatural/` | The Supernatural board |
-| `star-trek/` | The Star Trek board, by Kanti ([original repository](https://github.com/Kanti/star-trek-achivments)). See `star-trek/README.md` |
+| `star-trek/` | The Star Trek board, by Kanti. It moved here from his repository [Kanti/star-trek-achivments](https://github.com/Kanti/star-trek-achivments), which is archived. See `star-trek/README.md` |
 | `people.json` | The people, for both boards |
 
 ## How it works
