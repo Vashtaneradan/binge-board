@@ -6,18 +6,18 @@
 <title>Supernatural Achievements</title>
 <script src="../shared/topbar.js"></script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@700;900&family=Special+Elite&family=Crimson+Pro:wght@400;600&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Oswald:wght@400;500;600&family=Share+Tech+Mono&display=swap">
 <style>
-:root{color-scheme:dark;--night:#0c0d0c;--smoke:#1a1b19;--paper:#e9dfc8;--paperdk:#d6c8a8;--ink:#e8e2d4;--pink:#2a2116;--mute:#8d8a80;--red:#b3121d;--blood:#7c0b12;--brass:#c9a45c}
+:root{color-scheme:dark;--amber:#ffb547;--chrome:#a9adb2;--night:#0a0908;--smoke:#1a1b19;--paper:#e9dfc8;--paperdk:#d6c8a8;--ink:#e8e2d4;--pink:#2a2116;--mute:#8d8a80;--red:#b3121d;--blood:#7c0b12;--brass:#c9a45c}
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}
-body{margin:0;background:var(--night) radial-gradient(1200px 600px at 50% -10%,#2b1a12 0%,transparent 60%);color:var(--ink);font:18px/1.5 "Crimson Pro",Georgia,serif;overflow-x:clip}
-h1,h2{font-family:Cinzel,"Times New Roman",serif;font-weight:900;line-height:1.05;margin:0;letter-spacing:.04em}
-.type{font-family:"Special Elite","Courier New",monospace}
-button,input{font:16px "Special Elite","Courier New",monospace}
-button{min-height:44px;padding:0 18px;border-radius:3px;border:1px solid #4a463d;background:#1d1d1b;color:var(--ink);cursor:pointer}
+body{margin:0;background:var(--night) radial-gradient(1200px 700px at 50% 0%,#2a1d12 0%,transparent 65%);color:var(--ink);font:17px/1.5 Oswald,"Arial Narrow",sans-serif;overflow-x:clip}
+h1,h2{font-family:"Bebas Neue",Impact,sans-serif;font-weight:400;line-height:1;margin:0;letter-spacing:.04em}
+.type{font-family:"Share Tech Mono","Courier New",monospace}
+button,input{font:16px Oswald,"Arial Narrow",sans-serif;letter-spacing:.04em}
+button{min-height:44px;padding:0 18px;border-radius:22px;border:1px solid #3a332b;background:#15120f;color:var(--ink);cursor:pointer}
 button.main{background:var(--red);border-color:var(--red);color:#fff}
 button:hover{filter:brightness(1.15)}
-button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+button:focus-visible,input:focus-visible{outline:2px solid var(--amber);outline-offset:2px}
 .wrap{max-width:1240px;margin:0 auto;padding:0 20px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
@@ -36,74 +36,116 @@ button:focus-visible,input:focus-visible{outline:2px solid var(--brass);outline-
  </svg>
 
 <style>
-header{position:relative;overflow:hidden;padding:44px 0 30px;background:linear-gradient(180deg,#120f0d 0%,#1c1410 55%,#0c0d0c 100%)}
-header .sky{position:absolute;inset:0;pointer-events:none}
-header .wrap{position:relative}@media(max-width:700px){.lane{display:none}}
-.kicker{font-size:15px;color:var(--brass)}
-header h1{font-size:clamp(36px,7vw,64px);color:#f1e9d6;text-shadow:0 0 30px #b3121d66}
-header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22em;margin-top:8px}
-.stats{display:flex;flex-wrap:wrap;gap:12px 48px;margin-top:22px}
-.stat b{display:block;font:900 clamp(34px,6vw,52px)/1 Cinzel,serif;color:#f1e9d6}
-.stat small{color:var(--mute);font-size:15px}
-.rank{margin:16px 0 0;font-size:16px;color:#cfc6b2}.rank b{font:900 22px Cinzel,serif;color:var(--brass);margin-right:8px}
-.roadlbl{margin:28px 0 4px;font-size:14px;color:var(--mute)}
-.drive{position:relative;height:64px}
-.car{position:absolute;bottom:-6px;left:calc((100% - 150px) * var(--p,0));width:150px;transition:left 1.4s cubic-bezier(.3,.7,.2,1)}
-.impala{display:block;width:150px;height:auto;overflow:visible;filter:drop-shadow(0 4px 6px #000)}
-.pct{position:absolute;left:0;right:0;top:-18px;text-align:center;font-size:14px;color:var(--brass)}
-@media(max-width:600px){.car,.impala{width:110px}.car{left:calc((100% - 110px) * var(--p,0))}}
-.road{position:relative;display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;background:#2d2d2b;padding:7px 0;border-block:3px solid #d8d3c4;box-shadow:0 6px 18px #000a}
-.road::after{content:"";position:absolute;left:0;right:0;top:50%;height:3px;margin-top:-1.5px;background:repeating-linear-gradient(90deg,#e7c04a 0 18px,transparent 18px 36px);pointer-events:none}
-.seg{position:relative;height:34px;border:0;padding:0;min-height:0;border-radius:0;background:#3a3a37;cursor:pointer;overflow:hidden}
-.seg:hover{filter:brightness(1.35)}
-.seg i{position:absolute;inset:0 auto 0 0;background:linear-gradient(90deg,#9e111b,#d8222e);opacity:.85;transition:width .8s}
-.miles{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;margin-top:6px}
-.miles button{min-height:28px;padding:0;border:0;background:none;color:#b9b2a2;font:13px "Special Elite",monospace;cursor:pointer}
-.miles button.full{color:var(--red)}
-.miles button:hover{color:#f1e9d6}
-.next{margin-top:16px;font-size:16px;color:#cfc6b2}
-.next b{color:var(--brass);font-weight:400}
+.dash{position:relative;padding:0 0 26px;border-bottom:3px solid #6b4a2c;background:radial-gradient(ellipse at 50% 30%,#2a1d12 0%,#120e0b 55%,#0a0908 100%)}
+.dash .top{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding-top:20px;padding-bottom:18px;border-bottom:1px solid #2a2622}
+.brand{display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.dash h1{font-size:clamp(34px,6vw,54px);color:#f2ede1}
+.kicker{font:15px "Share Tech Mono",monospace;color:var(--amber);letter-spacing:.12em}
+.rank{margin:0;display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:15px;color:#9b948a}
+.rank b{padding:5px 16px;border:1px solid var(--amber);border-radius:20px;color:var(--amber);font-weight:600;letter-spacing:.08em;text-transform:uppercase}
+.cockpit{display:grid;grid-template-columns:280px minmax(0,1fr) 280px;gap:26px;padding-top:26px;align-items:start}
+.panel{background:#15120f;border:2px solid #3a332b;border-radius:16px;padding:16px 18px}
+.panel+.panel{margin-top:16px}
+.panel .lbl{margin:0;font-size:13px;letter-spacing:.14em;color:#9b948a;text-transform:uppercase}
+.gauge{display:block;width:100%;height:auto}
+.big{margin:6px 0 0;font:24px "Share Tech Mono",monospace;color:#f2ede1}.big small{font-size:14px;color:#9b948a}
+.odo{display:flex;gap:4px;margin-top:10px}
+.odo span{background:#f2ede1;color:#0a0908;font:30px "Share Tech Mono",monospace;padding:2px 8px;border-radius:3px}
+.odo span.u{background:#d8222e;color:#fff}
+.sub{margin:10px 0 0;font-size:15px;color:#9b948a}
+.speedo{display:flex;flex-direction:column;align-items:center}
+.speedo svg{width:100%;max-width:580px;height:auto;display:block}
+#speedArc,#tankArc{transition:stroke-dasharray 1.2s ease-out}
+#speedNeedle,#tankNeedle{transition:transform 1.2s ease-out;transform-box:view-box}
+.radio{width:100%;margin-top:14px;background:#15120f;border:2px solid #3a332b;border-radius:14px;padding:12px 14px 10px}
+.road{display:grid;grid-template-columns:repeat(15,minmax(0,1fr));gap:2px;background:repeating-linear-gradient(90deg,#3a332b 0 2px,transparent 2px 100%) 0 100%/calc(100%/15) 8px repeat-x}
+.road button{all:unset;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:5px;padding:6px 0 10px;border-radius:6px;font:14px "Share Tech Mono",monospace;color:#9b948a;position:relative}
+.road button:hover{color:#f2ede1;background:#2a2620}
+.road button:focus-visible{outline:2px solid var(--amber)}
+.road button i{display:block;width:70%;height:5px;border-radius:3px;background:#2c2620;overflow:hidden}
+.road button i b{display:block;height:100%;background:var(--amber)}
+.road button.full{color:var(--amber)}
+.road button.now{color:#fff}
+.road button.now::after{content:"";position:absolute;left:50%;top:-6px;bottom:-4px;width:3px;margin-left:-1.5px;background:#d8222e;border-radius:2px}
+.radio .hint{margin:6px 0 0;font-size:13px;color:#7e776d}
+.cassette{margin-top:12px;background:#ece6d6;border-radius:8px;padding:12px 14px;color:#1a1612}
+.cassette .code{margin:0;font:14px "Share Tech Mono",monospace}
+.cassette .name{margin:4px 0 0;font:32px/1 "Bebas Neue",sans-serif}
+.reels{display:flex;gap:20px;justify-content:center;margin-top:10px}
+.reels span{width:34px;height:34px;border-radius:50%;border:6px dotted #1a1612;animation:spin 6s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.achv{margin:4px 0 0;font:54px/1 "Bebas Neue",sans-serif;color:var(--amber)}.achv small{font-size:26px;color:#9b948a}
+.ag{margin:6px 0 0;font-size:14px;color:#c9a96e}
+@media(max-width:1000px){.cockpit{grid-template-columns:repeat(2,minmax(0,1fr))}.speedo{grid-column:1/-1;order:-1}}
 </style>
-<header>
- <svg class="sky" viewBox="0 0 1200 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-  <defs><radialGradient id="glow" cx="50%" cy="50%" r="50%"><stop offset="0" stop-color="#b3121d" stop-opacity=".35"/><stop offset="1" stop-color="#b3121d" stop-opacity="0"/></radialGradient></defs>
-  <circle cx="1010" cy="170" r="230" fill="url(#glow)"/>
-  <g transform="translate(1010 170)" fill="none" stroke="#b3121d" stroke-opacity=".55">
-   <circle r="150" stroke-width="3"/><circle r="128" stroke-width="1.5"/>
-   <polygon points="0,-128 75,104 -122,-40 122,-40 -75,104" stroke-width="2.5"/>
-   <g stroke-width="2"><path d="M0-150v-14M106-106l10-10M150 0h14M106 106l10 10M0 150v14M-106 106l-10 10M-150 0h-14M-106-106l-10-10"/></g>
-   <g font-family="serif" font-size="16" fill="#b3121d" fill-opacity=".6" stroke="none" text-anchor="middle"><text y="-134">ᚦ</text><text x="134" y="6">ᛉ</text><text y="146">ᛟ</text><text x="-134" y="6">ᚱ</text></g>
-  </g>
- </svg>
- <div class="wrap">
-  <p class="kicker type">Hunter's Journal</p>
-  <h1>Supernatural<span>Achievements</span></h1>
-  <svg class="hole" style="left:min(458px,68vw);top:44px;width:60px;height:60px;transform:rotate(18deg)" aria-hidden="true"><use href="#bhole" width="100%" height="100%"/></svg><svg class="hole" style="left:min(520px,80vw);top:104px;width:40px;height:40px;transform:rotate(-30deg)" aria-hidden="true"><use href="#bhole" width="100%" height="100%"/></svg>
-  <p class="rank type"><svg viewBox="0 0 124 24" aria-hidden="true"><use href="#blade" width="24" height="124" transform="translate(124 0) rotate(90)"/></svg><span id="rank"></span></p>
-  <div class="stats">
-   <div class="stat"><b id="achCount">0</b><small id="achOf" class="type">Achievements</small></div>
-   <div class="stat"><b id="epCount">0</b><small class="type">von 327 Folgen gesehen</small></div>
-   <div class="stat" id="hrsBox" hidden><b id="hrs">0</b><small class="type">Stunden gejagt</small></div>
-   <div class="stat" id="leftBox" hidden><b id="left">0</b><small class="type">Stunden bis zum Ende</small></div>
-   <div class="stat" id="agBox" hidden><b id="ag">0</b><small class="type">Achievements im Rewatch</small></div>
-   <div class="stat" id="rewBox" hidden><b id="rew">0</b><small class="type">Folgen nochmal geschaut</small></div>
-  </div>
-  <p class="roadlbl type">Der Weg durch 15 Staffeln</p>
-  <div class="drive" id="drive"><div class="car" id="car"><span class="pct type" id="pct">0 %</span><svg class="impala" viewBox="0 0 240 66" aria-hidden="true"><defs><linearGradient id="beam" x1="0" x2="1"><stop offset="0" stop-color="#ffe9a8" stop-opacity=".55"/><stop offset="1" stop-color="#ffe9a8" stop-opacity="0"/></linearGradient></defs><path class="beam" d="M234 36 L320 22 L320 56 Z" fill="url(#beam)"/><path d="M8 46 L10 37 Q12 32 22 31 L60 29 L82 14 Q87 11 95 11 L150 11 Q158 11 164 15 L188 29 L222 31 Q232 32 234 38 L236 46 Q236 50 230 50 L206 50 A18 18 0 0 0 170 50 L72 50 A18 18 0 0 0 36 50 L14 50 Q8 50 8 46Z" fill="#050505" stroke="#3a3a38" stroke-width="1.2"/><path d="M90 15 L122 15 L122 28 L70 28Z M128 15 L150 15 Q156 15 160 18 L178 28 L128 28Z" fill="#1d2326" stroke="#6d6d68" stroke-width="1"/><path d="M14 39 H230" stroke="#9c9c96" stroke-width="1.4"/><circle cx="54" cy="50" r="13" fill="#111"/><circle cx="54" cy="50" r="6" fill="#8d8d88"/><circle cx="188" cy="50" r="13" fill="#111"/><circle cx="188" cy="50" r="6" fill="#8d8d88"/><rect x="229" y="34" width="6" height="5" rx="1" fill="#ffe9a8"/><rect x="8" y="36" width="5" height="6" rx="1" fill="#c8202f"/></svg></div></div>
-  <div style="position:relative"><div class="road" id="road" aria-label="Fortschritt je Staffel"></div></div>
-  <div class="miles" id="miles"></div>
-  <p class="next type" id="next"></p>
+<header class="dash">
+ <div class="wrap top">
+  <div class="brand"><h1>Supernatural</h1><span class="kicker" id="kicker">KZ-2Y4</span></div>
+  <p class="rank" id="rank"></p>
  </div>
+ <div class="wrap cockpit" id="cockpit">
+  <div class="left">
+   <div class="panel" id="rewBox">
+    <p class="lbl">Tank · Rewatch</p>
+    <svg class="gauge" viewBox="0 0 260 134" aria-hidden="true">
+     <path d="M20 110 A110 110 0 0 1 240 110" fill="none" stroke="#2c2620" stroke-width="14" stroke-linecap="round"/>
+     <path id="tankArc" d="M20 110 A110 110 0 0 1 240 110" pathLength="100" fill="none" stroke="#ffb547" stroke-width="14" stroke-linecap="round" stroke-dasharray="0 100"/>
+     <text x="13" y="131" fill="#9b948a" font-size="16" font-family="Share Tech Mono">E</text><text x="236" y="131" fill="#9b948a" font-size="16" font-family="Share Tech Mono">F</text>
+     <g id="tankNeedle" style="transform-origin:130px 110px"><line x1="130" y1="110" x2="38" y2="110" stroke="#d8222e" stroke-width="4" stroke-linecap="round"/></g>
+     <circle cx="130" cy="110" r="9" fill="#d8d3c4"/>
+    </svg>
+    <p class="big"><span id="rew">0</span> <small>Folgen nochmal</small></p>
+   </div>
+   <div class="panel" id="hrsBox">
+    <p class="lbl">Kilometerstand · Stunden</p>
+    <div class="odo" id="hrs" aria-label="Stunden gejagt"></div>
+    <p class="sub" id="leftBox">noch ca. <span id="left">0</span> h bis zum Ende der Straße</p>
+   </div>
+  </div>
+  <div class="speedo">
+   <svg viewBox="0 0 520 330" role="img" aria-labelledby="speedLbl">
+    <title id="speedLbl">Tacho der gesehenen Folgen</title>
+    <defs>
+     <radialGradient id="face" cx="50%" cy="80%" r="80%"><stop offset="0" stop-color="#231b13"/><stop offset="1" stop-color="#0d0b09"/></radialGradient>
+     <linearGradient id="chrome" x1="0" x2="0" y1="0" y2="1"><stop offset="0" stop-color="#eef0f2"/><stop offset=".5" stop-color="#8d9196"/><stop offset="1" stop-color="#d6d9dc"/></linearGradient>
+    </defs>
+    <path d="M20 300 A240 240 0 0 1 500 300 Z" fill="url(#face)" stroke="url(#chrome)" stroke-width="10"/>
+    <path d="M60 300 A200 200 0 0 1 460 300" fill="none" stroke="#3a2f22" stroke-width="22"/>
+    <path id="speedArc" d="M60 300 A200 200 0 0 1 460 300" pathLength="100" fill="none" stroke="#ffb547" stroke-width="22" stroke-dasharray="0 100"/>
+    <g id="ticks"></g>
+    <g id="speedNeedle" style="transform-origin:260px 300px"><line x1="260" y1="300" x2="72" y2="300" stroke="#d8222e" stroke-width="6" stroke-linecap="round"/></g>
+    <circle cx="260" cy="300" r="20" fill="url(#chrome)"/>
+    <text id="epCount" x="260" y="248" text-anchor="middle" fill="#f2ede1" font-family="Bebas Neue" font-size="76">0</text>
+    <text x="260" y="276" text-anchor="middle" fill="#9b948a" font-family="Oswald" font-size="17" letter-spacing="3">VON 327 FOLGEN</text>
+   </svg>
+   <div class="radio">
+    <div class="road" id="road" aria-label="Senderskala: zu einer Staffel springen"></div>
+    <p class="hint">Senderskala: Staffel antippen, um hinzuspringen</p>
+   </div>
+  </div>
+  <div class="right">
+   <div class="panel">
+    <p class="lbl">Kassette · Nächster Auftrag</p>
+    <div class="cassette"><p class="code" id="nextCode">SIDE A</p><p class="name" id="next"></p><div class="reels" aria-hidden="true"><span></span><span></span></div></div>
+   </div>
+   <div class="panel">
+    <p class="lbl">Achievements</p>
+    <p class="achv"><span id="achCount">0</span><small id="achOf"> / 0</small></p>
+    <p class="ag" id="agBox" hidden><span id="ag">0</span> im Rewatch erneut freigeschaltet</p>
+   </div>
+  </div>
+ </div>
+ <div id="miles" hidden></div>
 </header>
 
 <style>
-.sync{background:#141412;border-top:1px solid #2a2825;border-bottom:1px solid #2a2825;padding:18px 0}
+.sync{background:#0f0d0b;border-bottom:1px solid #2a2622;padding:16px 0}
 .sync form{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
 .sync p{margin:10px 0 0;font-size:16px;color:var(--mute)}
 #status{color:var(--ink)}
 #status.err{color:#ff6b73}
-.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:3px;border:1px solid #4a463d;background:#1d1d1b;color:var(--ink);font:16px "Special Elite","Courier New",monospace;text-decoration:none}
-.btn.main{background:var(--red);border-color:var(--red);color:#fff}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 22px;border-radius:22px;border:1px solid #3a332b;background:#15120f;color:var(--ink);font:16px Oswald,sans-serif;letter-spacing:.1em;text-transform:uppercase;text-decoration:none}
+.btn.main{background:#d8222e;border-color:#d8222e;color:#fff}
 .syncrow{margin-top:10px;display:flex;flex-wrap:wrap;gap:10px;align-items:center}.syncrow button{margin:0!important}
 .sync .hint{font-size:13px;margin-top:6px}
 </style>
@@ -116,47 +158,45 @@ header h1 span{display:block;font-size:.5em;color:var(--red);letter-spacing:.22e
 
 <style>
 main{padding:20px 0 70px}
-.season{margin-top:40px}
+.season{margin-top:22px;padding:16px 20px 22px;border-radius:14px;background:linear-gradient(180deg,#3b2716,#24170d);border-top:3px solid #6b4a2c;box-shadow:0 10px 24px #0008}
 .season{scroll-margin-top:16px}
 .fold{all:unset;cursor:pointer;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;width:100%}
 .fold:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
-.chev{display:inline-block;width:12px;height:12px;border-right:3px solid var(--red);border-bottom:3px solid var(--red);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s;flex:none;align-self:center}
+.chev{display:inline-block;width:12px;height:12px;border-right:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s;flex:none;align-self:center}
 .season.closed .chev{transform:rotate(-45deg)}
 .season.closed .grid,.season.closed .sprog.rw{display:none}
 .allrow{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
 .allrow button{min-height:36px;font-size:14px;padding:0 12px;background:transparent}
-.totop{position:fixed;right:16px;bottom:18px;z-index:5;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 14px 6px 8px;border-radius:26px;border:1px solid #4a463d;background:#151513ee;color:var(--ink);font:13px/1.15 "Special Elite",monospace;text-align:left;box-shadow:0 6px 18px #000a}
+.totop{position:fixed;right:16px;bottom:18px;z-index:5;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 14px 6px 8px;border-radius:26px;border:1px solid #4a463d;background:#151513ee;color:var(--ink);font:13px/1.15 "Share Tech Mono",monospace;text-align:left;box-shadow:0 6px 18px #000a}
 .totop[hidden]{display:none}
 .totop{overflow:hidden}
-.totop .up{width:10px;height:10px;border-left:3px solid var(--brass);border-top:3px solid var(--brass);transform:rotate(45deg);margin:4px 2px 0 6px;flex:none}
+.totop .up{width:10px;height:10px;border-left:3px solid var(--amber);border-top:3px solid var(--amber);transform:rotate(45deg);margin:4px 2px 0 6px;flex:none}
 .totop svg{width:48px;height:14px;flex:none;transition:transform .35s ease-in}
 .totop.go svg{transform:translateX(70px)}
 .sprog{display:flex;align-items:center;gap:14px;margin-top:14px}
 .sprog+.sprog{margin-top:8px}
-.sprog span{flex:none;width:10.5em;text-align:right;font:14px "Special Elite",monospace;color:var(--mute)}
-.sbar{flex:1;height:12px;background:#22211f;border:1px solid #3a3733;border-radius:2px;overflow:hidden}
-.sbar i{display:block;height:100%;background:linear-gradient(90deg,#9e111b,#d8222e);transition:width .8s}
+.sprog span{flex:none;width:10.5em;text-align:right;font:14px "Share Tech Mono",monospace;color:#e0c9a6}
+.sbar{flex:1;height:10px;background:#1a110a;border:1px solid #5a3e24;border-radius:5px;overflow:hidden}
+.sbar i{display:block;height:100%;background:var(--amber);border-radius:5px;transition:width .8s}
 .sprog.rw .sbar{height:7px}
-.sprog.rw .sbar i{background:linear-gradient(90deg,#8a6a2a,var(--brass))}
-.sprog.rw span{color:var(--brass)}
+.sprog.rw .sbar i{background:#d8222e}
+.sprog.rw span{color:#ff8a8a}
 .sprog b{font-weight:400}.sprog .sm{display:none}
-.season h2{font-size:30px;color:#f1e9d6;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap;padding-bottom:16px;background:radial-gradient(circle,#efeadf 0 1.1px,transparent 1.7px) 0 calc(100% - 3px)/6px 5px repeat-x,radial-gradient(circle,#cdc7ba 0 .9px,transparent 1.5px) 3px calc(100% - 1px)/7px 4px repeat-x,radial-gradient(circle,#ffffff 0 .7px,transparent 1.2px) 1px calc(100% - 6px)/9px 4px repeat-x}
-.season h2 small{font:15px "Special Elite",monospace;color:var(--mute);letter-spacing:0}
+.season h2{font-size:30px;color:#f2ede1;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
+.season h2 small{font:14px "Share Tech Mono",monospace;color:#e0c9a6;letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
-.card{position:relative;padding:18px 16px 16px;display:flex;flex-direction:column;gap:6px;border-radius:2px}
-.card .ep{font:14px "Special Elite",monospace}
-.card h3{margin:0;font:700 22px/1.15 Cinzel,serif}
-.card p{margin:0;font-size:17px;line-height:1.4}
-.chip{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:22px;line-height:1;font:13px/1 "Special Elite",monospace;padding:4px 8px 3px;border:1px solid currentColor;border-radius:2px;opacity:.8}
-.card.locked{background:#151513;border:1px solid #2f2c27;color:var(--mute)}
-.card.locked h3{color:#a9a495}
+.card{position:relative;padding:16px 16px 14px;display:flex;flex-direction:column;gap:5px;border-radius:10px}
+.card .ep{font:13px "Share Tech Mono",monospace;letter-spacing:.04em}
+.card h3{margin:0;font:28px/1 "Bebas Neue",sans-serif;letter-spacing:.02em}
+.card p{margin:0;font-size:15px;line-height:1.4}
+.chip{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;min-height:22px;line-height:1;font:12px/1 "Share Tech Mono",monospace;padding:4px 8px 3px;border:1px solid currentColor;border-radius:10px;opacity:.85}
+.card.locked{background:#1a1410;border:2px dashed #5a4a3a;color:#9b948a}
+.card.locked h3{color:#b9b2a6}
 .card.locked .chip.k{color:#ff6b73;opacity:1}
 .card .lock{position:absolute;top:14px;right:14px;width:20px;height:20px;color:#5c584f}
-.card.open{background:linear-gradient(160deg,var(--paper),var(--paperdk));color:var(--pink);box-shadow:0 8px 20px #0008;transform:rotate(-.4deg)}
-.card.open:nth-child(even){transform:rotate(.5deg)}
-.card.open::before{content:"";position:absolute;top:-9px;left:50%;width:70px;height:18px;margin-left:-35px;background:#d8cfae99;transform:rotate(-3deg)}
+.card.open{background:linear-gradient(180deg,#ece6d6,#cfc7b4);color:#1a1612;border:3px solid var(--chrome);box-shadow:0 8px 20px #0008,inset 0 1px 0 #fff8}
 .card.open .ep{color:#6b5a40}
-.card.open .name{font:14px "Special Elite",monospace;color:var(--red)}
+.card.open .name{font:13px "Share Tech Mono",monospace;color:#b3121d}
 .card.open .chip{color:var(--blood)}
 .deco{position:absolute;pointer-events:none}
 .coffee{position:absolute;pointer-events:none;width:92px;height:92px;border-radius:50%;background:radial-gradient(circle,transparent 56%,#6e46202e 58%,#6e46201a 63%,transparent 67%),radial-gradient(circle at 40% 40%,#6e46200f,transparent 60%)}
@@ -168,29 +208,34 @@ header .hole{position:absolute;color:#d9cfb8;opacity:.75}
 .rank svg{width:58px;height:14px;vertical-align:-1px;margin-right:8px}
 footer .park{position:relative}
 footer .blade{position:absolute;width:26px;height:132px;top:-46px}
-.sketch{position:absolute;right:8px;bottom:22px;width:78px;height:78px;color:#5b3e22;opacity:.42;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+.sketch{position:absolute;right:8px;bottom:22px;width:78px;height:78px;color:#4a4036;opacity:.4;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
 .card.open>*:not(.sketch):not(.coffee):not(.seal):not(.badge):not(.tag):not(.bh){position:relative}
-.card .seal{line-height:1;position:absolute;right:14px;bottom:-18px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0333f,#7c0b12);color:#fff3e0;font:900 15px Cinzel,serif;box-shadow:0 2px 6px #0007,inset 0 0 0 3px #ffffff22;transform:rotate(-10deg)}
+.card .seal{line-height:1;position:absolute;right:14px;bottom:-18px;z-index:1;width:44px;height:44px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 35% 30%,#e0333f,#7c0b12);color:#fff3e0;font:18px "Bebas Neue",sans-serif;box-shadow:0 2px 6px #0007,inset 0 0 0 3px #ffffff22;transform:rotate(-10deg)}
 .grid{row-gap:30px}
-.card .badge{position:absolute;top:12px;right:10px;display:inline-flex;align-items:center;justify-content:center;line-height:1;font:15px/1 "Special Elite",monospace;color:var(--red);border:2px solid var(--red);padding:5px 7px 4px;transform:rotate(8deg);opacity:.85}
+.card .badge{position:absolute;top:12px;right:10px;display:inline-flex;align-items:center;justify-content:center;line-height:1;font:13px/1 "Share Tech Mono",monospace;color:#b3121d;border:2px solid #b3121d;border-radius:4px;padding:5px 7px 4px;transform:rotate(6deg);opacity:.85}
 .card.new{animation:burn 1.2s ease-out}
-.card .tag{position:absolute;top:-12px;left:12px;display:inline-flex;align-items:center;line-height:1;background:var(--red);color:#fff;font:13px/1 "Special Elite",monospace;padding:5px 8px 4px}
+.card .tag{position:absolute;top:-12px;left:12px;display:inline-flex;align-items:center;line-height:1;background:#d8222e;color:#fff;font:13px/1 "Share Tech Mono",monospace;padding:5px 8px 4px;border-radius:10px}
 .card button{align-self:flex-start;margin-top:6px;min-height:36px;font-size:14px}
-.card.open button{background:transparent;color:var(--pink);border-color:#9c8c6c}
+.card.open button{background:transparent;color:#1a1612;border-color:#8d8478}
 @keyframes burn{0%{box-shadow:0 0 0 0 #ff3b2f,0 0 60px 20px #ff3b2f;filter:brightness(1.6)}100%{box-shadow:0 8px 20px #0008;filter:none}}
 .card.person{text-decoration:none}.pbar{display:block;height:8px;background:#0003;border-radius:4px;overflow:hidden;margin-top:6px}.pbar i{display:block;height:100%;background:var(--red)}
 @media(max-width:600px){
  body{font-size:16px}
- header{padding:26px 0 22px}
- header .hole{display:none}
- .rank{font-size:14px}.rank b{font-size:19px}.rank svg{width:42px}
- .stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px 10px;margin-top:16px}
- .stat b{font-size:28px}
- .stat small{display:block;font-size:12px;line-height:1.25;margin-top:2px}
- .roadlbl{margin-top:20px}
- .seg{height:26px}
- .miles button{font-size:11px;min-height:26px}
- .next{font-size:14px}
+ .dash .top{padding-top:14px;padding-bottom:12px}
+ .rank{font-size:13px;gap:8px}.rank b{padding:4px 12px;font-size:13px}
+ .kicker{font-size:12px}
+ .cockpit{gap:10px;padding-top:12px}
+ .panel{padding:12px;border-radius:14px}
+ .panel+.panel{margin-top:10px}
+ .panel .lbl{font-size:11px}
+ .big{font-size:20px}
+ .odo span{font-size:22px;padding:1px 5px}
+ .sub{font-size:13px}
+ .road button{font-size:11px;padding:5px 0 8px}
+ .radio{padding:10px 8px 8px}.radio .hint{display:none}
+ .cassette{padding:10px 12px}.cassette .name{font-size:26px}.reels span{width:26px;height:26px;border-width:5px}
+ .achv{font-size:40px}.achv small{font-size:20px}
+ .season{padding:12px 12px 16px;margin-top:14px}
  .sprog .lg{display:none!important}.sprog .sm{display:inline!important}
  .sync{padding:12px 0}
  .sync p{font-size:14px}
@@ -200,7 +245,6 @@ footer .blade{position:absolute;width:26px;height:132px;top:-46px}
  .season h2 small{font-size:12px}
  .sprog{gap:10px;margin-top:10px}
  .sprog span{width:auto;min-width:5.5em;font-size:12px;white-space:nowrap}
- .season{margin-top:18px}
  .season.closed h2{padding-bottom:10px}
  .season.closed .sprog{margin-top:8px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;row-gap:22px;margin-top:14px}
@@ -223,7 +267,7 @@ footer .blade{position:absolute;width:26px;height:132px;top:-46px}
  .totop .lbl{display:none}
  .totop{padding:6px 12px 6px 8px}
 }
-.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--red);color:#fff;padding:12px 20px;font:16px "Special Elite",monospace;box-shadow:0 6px 30px #b3121d88;max-width:calc(100% - 32px)}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:#d8222e;color:#fff;padding:12px 22px;border-radius:24px;font:16px Oswald,sans-serif;letter-spacing:.06em;box-shadow:0 6px 30px #b3121d88;max-width:calc(100% - 32px)}
 footer{margin-top:20px;padding:40px 20px 56px;text-align:center;color:var(--mute);font-size:15px;background:linear-gradient(180deg,transparent,#160f0c)}
 footer .park{width:min(260px,70vw);margin:0 auto 10px;display:block}
 footer .park .beam{display:none}
@@ -291,21 +335,29 @@ function render(){
  const w=seen();
  const openIds=ACH.filter(a=>isOpen(a,w)).map(a=>a.id);
  $('achCount').textContent=openIds.length;
- $('achOf').textContent='von '+ACH.length+' Achievements';
+ $('achOf').textContent=' / '+ACH.length;
  $('epCount').textContent=w.size;
  const rk=rankOf(w.size),nx2=RANKS[rk+1];
  $('rank').innerHTML='<b>'+esc(RANKS[rk][1])+'</b>'+(nx2?'noch '+(nx2[0]-w.size)+' '+(nx2[0]-w.size===1?'Folge':'Folgen')+' bis '+esc(nx2[1]):'Höchster Rang erreicht');
+ const pc=Math.min(1,w.size/327);
+ $('speedArc').setAttribute('stroke-dasharray',(pc*100).toFixed(2)+' 100');
+ $('speedNeedle').style.transform='rotate('+(pc*180).toFixed(1)+'deg)';
  const ns=synced.size;
- if(extra.minutes&&ns){
-  $('hrs').textContent=Math.round((extra.minutes+(extra.rewatchMinutes||0))/60);$('hrsBox').hidden=false;
-  const lh=Math.round((327-w.size)*(extra.minutes/ns)/60);$('left').textContent=lh;$('leftBox').hidden=w.size>=327;
-  $('rew').textContent=extra.rewatches||0;$('rewBox').hidden=!extra.rewatches;
- }
- const pc=w.size/327;$('car').style.setProperty('--p',pc);$('pct').textContent=Math.round(pc*100)+' %';
- $('road').innerHTML=SEASONS.map((n,i)=>{const c=count(w,i+1);return '<button class="seg" data-go="'+(i+1)+'" title="Staffel '+(i+1)+': '+c+' von '+n+' Folgen" aria-label="Zu Staffel '+(i+1)+' springen"><i style="width:'+(c/n*100)+'%"></i></button>'}).join('');
- $('miles').innerHTML=SEASONS.map((n,i)=>'<button data-go="'+(i+1)+'"'+(count(w,i+1)===n?' class="full"':'')+' aria-label="Zu Staffel '+(i+1)+' springen">'+(i+1)+'</button>').join('');
+ const hours=extra.minutes&&ns?Math.round((extra.minutes+(extra.rewatchMinutes||0))/60):Math.round(w.size*42/60);
+ $('hrs').innerHTML=String(Math.min(9999,hours)).padStart(4,'0').split('').map(d=>'<span>'+d+'</span>').join('')+'<span class="u">h</span>';
+ $('hrs').setAttribute('aria-label',hours+' Stunden gejagt');
+ const perEp=extra.minutes&&ns?extra.minutes/ns:42;
+ $('left').textContent=Math.round((327-w.size)*perEp/60);$('leftBox').hidden=w.size>=327;
+ const rewEps=extra.again?Object.keys(extra.again).length:0;
+ const tf=w.size?Math.min(1,rewEps/w.size):0;
+ $('tankArc').setAttribute('stroke-dasharray',(tf*100).toFixed(2)+' 100');
+ $('tankNeedle').style.transform='rotate('+(tf*180).toFixed(1)+'deg)';
+ $('rew').textContent=extra.rewatches||0;
+ const now=SEASONS.findIndex((n,i)=>count(w,i+1)<n)+1;
+ $('road').innerHTML=SEASONS.map((n,i)=>{const c=count(w,i+1);return '<button data-go="'+(i+1)+'" class="'+(c===n?'full':'')+(i+1===now?' now':'')+'" title="Staffel '+(i+1)+': '+c+' von '+n+' Folgen" aria-label="Zu Staffel '+(i+1)+' springen, '+c+' von '+n+' Folgen"><span>'+(i+1)+'</span><i><b style="width:'+(c/n*100)+'%"></b></i></button>'}).join('');
  const nx=ACH.find(a=>!isOpen(a,w));
- $('next').textContent=nx?'Nächster Auftrag: '+(nx.season?'Staffel '+nx.s+' abschließen':'S'+nx.s+' · E'+nx.e+' – '+nx.n):'Alles freigeschaltet. Carry on!';
+ $('nextCode').textContent=nx?(nx.season?'SIDE B · STAFFEL '+nx.s:'SIDE A · S'+nx.s+' · E'+nx.e):'ENDE DER KASSETTE';
+ $('next').textContent=nx?(nx.season?'Staffel '+nx.s+' abschließen':nx.n):'Carry on!';
  let h='<div class="allrow type"><button data-all="open">Alle aufklappen</button><button data-all="close">Alle zuklappen</button></div>';
  for(let s=1;s<=15;s++){
   const items=ACH.filter(a=>a.s===s);
@@ -344,7 +396,7 @@ function status(msg,err){const s=$('status');s.textContent=msg;s.className=err?'
 const setFold=(s,closed)=>{fold[s]=closed;ls.set(P+'fold',fold);const sec=$('staffel-'+s);if(!sec)return;sec.classList.toggle('closed',closed);sec.querySelector('.fold').setAttribute('aria-expanded',String(!closed))};
 const smooth=()=>matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth';
 const go=e=>{const b=e.target.closest('[data-go]');if(!b)return;setFold(+b.dataset.go,false);const el=document.getElementById('staffel-'+b.dataset.go);if(el)el.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'start'})};
-$('road').addEventListener('click',go);$('miles').addEventListener('click',go);
+$('road').addEventListener('click',go);
 $('manualBtn').addEventListener('click',()=>{manualMode=!manualMode;ls.set('spn.manualMode',manualMode);render()});
 $('list').addEventListener('click',e=>{
  const f=e.target.closest('[data-fold]');if(f){const s=+f.dataset.fold;setFold(s,!$('staffel-'+s).classList.contains('closed'));return}
@@ -358,11 +410,11 @@ $('list').addEventListener('click',e=>{
  if(neu.length)toast(neu.length===1?'1 neues Achievement freigeschaltet!':neu.length+' neue Achievements freigeschaltet!');
 });
 
+{let cum=0,g='';const tot=327;SEASONS.forEach((n,i)=>{const f=cum/tot,a=Math.PI*(1-f),x1=260+200*Math.cos(a),y1=300-200*Math.sin(a),x2=260+176*Math.cos(a),y2=300-176*Math.sin(a),xl=260+150*Math.cos(a),yl=300-150*Math.sin(a)+5;g+='<line x1="'+x1.toFixed(1)+'" y1="'+y1.toFixed(1)+'" x2="'+x2.toFixed(1)+'" y2="'+y2.toFixed(1)+'" stroke="#ece6d6" stroke-width="'+(i%2?1.5:3)+'"/>';if(i%2===0&&i>0)g+='<text x="'+xl.toFixed(1)+'" y="'+yl.toFixed(1)+'" text-anchor="middle" fill="#9b948a" font-family="Share Tech Mono" font-size="15">S'+(i+1)+'</text>';cum+=n});$('ticks').innerHTML=g}
 settle();
 const fmt=d=>d?new Date(d).toLocaleString('de-DE',{dateStyle:'medium',timeStyle:'short'}):'';
 function picker(idx){
- $('next').textContent='Wähle, wessen Fortschritt du sehen willst.';
- ['drive','road','miles'].forEach(i=>$(i).hidden=true);document.querySelectorAll('.stats,.roadlbl,.rank').forEach(e=>e.hidden=true);
+ $('cockpit').hidden=true;$('rank').hidden=true;
  document.querySelector('.sync').hidden=true;
  const ppl=[...idx.people].sort((a,b)=>b.episodes-a.episodes||a.name.localeCompare(b.name));
  $('list').innerHTML='<section class="season"><h2>Wer jagt gerade? <small>Rangliste nach gesehenen Folgen</small></h2><div class="grid">'+ppl.map((x,i)=>'<a class="card open person" href="#'+encodeURIComponent(x.id)+'"><span class="ep">Platz '+(i+1)+'</span><h3>'+esc(x.name)+'</h3><p>'+x.episodes+' von 327 Folgen</p><span class="pbar"><i style="width:'+(x.episodes/327*100)+'%"></i></span></a>').join('')+'</div></section>';
@@ -391,7 +443,7 @@ async function boot(){
  if(!me){picker(idx);return}
  P='spn.'+me.id+'.';
  synced=new Set(ls.get(P+'synced',[]));manual=new Set(ls.get(P+'manual',[]));known=new Set(ls.get(P+'unlocked',[]));fold=ls.get(P+'fold',{});
- document.querySelector('.kicker').textContent="Hunter's Journal von "+me.name;
+ $('kicker').textContent='KZ-2Y4 · '+me.name.toUpperCase();
  document.title='Supernatural Achievements · '+me.name;
  $('form').hidden=true;
  try{
