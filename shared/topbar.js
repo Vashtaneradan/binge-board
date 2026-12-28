@@ -60,7 +60,7 @@
   async function render() {
     const bar = document.createElement("header");
     bar.className = "hub";
-    bar.innerHTML = `<a class="home" href="${esc(root.href)}">Achievements</a>
+    bar.innerHTML = `<a class="home" href="${esc(root.href)}">Binge Board</a>
 <nav aria-label="Serien"><a href="${esc(root.href)}"${here ? "" : ' aria-current="page"'}>Start</a>${BOARDS.map((b) =>
       `<a data-board="${b.id}" href="${esc(link(b))}"${here === b ? ' aria-current="page"' : ""}>${esc(b.name)}</a>`).join("")}</nav>
 <label><span>Person</span><select id="hubPerson" aria-label="Person"><option value="">Alle</option></select></label>`;
