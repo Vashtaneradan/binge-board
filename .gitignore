@@ -1,2 +1,7 @@
 _site/
 out/
+*/_site/
+*/out/
+node_modules/
+# The readable form of star-trek/data/reveals.js. It has spoilers.
+reveals.local.json

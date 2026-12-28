@@ -4,7 +4,7 @@ on:
   schedule:
     - cron: "23 */3 * * *" # every 3 hours (GitHub may delay or skip scheduled runs)
   push:
-    branches: [main] # publish changes to the board at once
+    branches: [main] # publish changes to the site at once
   workflow_dispatch: # "Run workflow" button for an instant sync
 
 permissions:
@@ -21,6 +21,12 @@ jobs:
       list: ${{ steps.read.outputs.list }}
     steps:
       - uses: actions/checkout@v5
+      - uses: actions/setup-node@v5
+        with:
+          node-version: 22
+      - name: Test the Star Trek board
+        run: npm test
+        working-directory: star-trek
       - id: read
         run: echo "list=$(jq -c . people.json)" >> "$GITHUB_OUTPUT"
 
@@ -31,26 +37,37 @@ jobs:
       fail-fast: false
       matrix:
         person: ${{ fromJSON(needs.people.outputs.list) }}
+    env:
+      PERSON: ${{ matrix.person }}
+      # Only the secret of this one person: REFRACT_KEY_<PERSON>. Both boards use the same key.
+      REFRACT_KEY: ${{ secrets[format('REFRACT_KEY_{0}', matrix.person)] }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
         with:
           node-version: 22
-      - name: Fetch progress from Refract
+      # If one board fails, the other one still gets the new progress.
+      - name: Fetch Supernatural progress
         run: node scripts/sync.mjs fetch
-        env:
-          PERSON: ${{ matrix.person }}
-          # Only the secret of this one person: REFRACT_KEY_<PERSON>.
-          REFRACT_KEY: ${{ secrets[format('REFRACT_KEY_{0}', matrix.person)] }}
+        working-directory: supernatural
+        continue-on-error: true
+      - name: Fetch Star Trek progress
+        run: node scripts/sync.mjs fetch
+        working-directory: star-trek
+        continue-on-error: true
       - uses: actions/upload-artifact@v4
         with:
           name: progress-${{ matrix.person }}
-          path: out/
+          path: |
+            supernatural/out/
+            star-trek/out/
+          if-no-files-found: ignore
           retention-days: 1
 
   deploy:
-    needs: fetch
-    if: ${{ !cancelled() }}
+    needs: [people, fetch]
+    # If a fetch fails, the site keeps the last progress of that person.
+    if: ${{ !cancelled() && needs.people.result == 'success' }}
     runs-on: ubuntu-latest
     permissions:
       pages: write
@@ -58,6 +75,8 @@ jobs:
     environment:
       name: github-pages
       url: ${{ steps.deployment.outputs.page_url }}
+    env:
+      SITE: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -67,12 +86,25 @@ jobs:
         continue-on-error: true # no artifact when every fetch failed
         with:
           pattern: progress-*
-          path: out/
+          path: .
           merge-multiple: true
-      - name: Build the site
-        run: node scripts/sync.mjs build
+      - name: Build the Supernatural board
+        run: cp ../people.json . && node scripts/sync.mjs build
+        working-directory: supernatural
         env:
-          SITE_URL: https://${{ github.repository_owner }}.github.io/${{ github.event.repository.name }}/
+          SITE_URL: ${{ env.SITE }}supernatural/
+      - name: Build the Star Trek board
+        run: cp ../people.json . && node scripts/sync.mjs build
+        working-directory: star-trek
+        env:
+          SITE_URL: ${{ env.SITE }}star-trek/
+      - name: Put the site together
+        run: |
+          mkdir -p _site
+          cp index.html _site/
+          cp -r shared _site/
+          cp -r supernatural/_site _site/supernatural
+          cp -r star-trek/_site _site/star-trek
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3
         with:

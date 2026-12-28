@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Star Trek Achievements</title>
+<meta name="description" content="Spoilerfreies Achievement-Board für alle Star-Trek-Serien und -Filme.">
+<meta name="color-scheme" content="dark">
+<meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cpath d='M14 2h18v9H20v19H2V14A12 12 0 0 1 14 2z' fill='%23ff9a3c'/%3E%3Cpath d='M23 14h9v16h-9z' fill='%23cc99dd'/%3E%3C/svg%3E">
+<link rel="preload" href="assets/fonts/antonio-latin-700-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/style.css">
+<script src="../shared/topbar.js"></script>
+</head>
+<body>
+<a class="skip" href="#list">Zum Logbuch springen</a>
+<div class="frame">
+  <div class="stub" aria-hidden="true"><span>47</span><span>1701</span></div>
+  <header class="screen">
+    <div class="intro">
+      <p class="kicker" id="kicker">Persönliches Logbuch</p>
+      <h1>Star Trek <span>Achievements</span></h1>
+      <p class="rank"><span class="pips" id="pips" aria-hidden="true"></span><b id="rank"></b><span id="rankNext"></span></p>
+      <dl class="stats" id="stats"></dl>
+    </div>
+    <svg class="ship" id="ship" viewBox="0 0 560 330" aria-hidden="true"></svg>
+    <div class="flight" id="flight">
+      <p id="course"></p>
+      <svg class="shuttle" id="shuttle" viewBox="0 0 120 34" aria-hidden="true">
+        <path d="M4 5h40l5 4H9zM44 7l14 12M22 9l16 14" /><path d="M36 19h34l12 5-10 6H46z" />
+        <path d="M58 15c4-6 46-6 58 1-9 6-48 6-58-1zM78 11c2-6 14-6 16 0" />
+      </svg>
+    </div>
+  </header>
+
+  <div class="bar top"><i class="elbow"></i><div class="journey" id="journey"></div></div>
+  <div class="bar low" aria-hidden="true"><i class="elbow"></i><i class="b1"></i><i class="b2"></i><i class="b3"></i><i class="b4"></i></div>
+
+  <nav class="rail" id="rail" aria-label="Serien und Filme"></nav>
+  <main id="list" tabindex="-1">
+    <section class="console" aria-label="Status">
+      <div class="next" id="next"></div>
+      <div class="sync"><p id="status" role="status">Lade Fortschritt …</p><div class="actions" id="actions"></div><p class="hint" id="hint" hidden></p></div>
+    </section>
+    <div class="filters" id="filters" role="group" aria-label="Filter für Zeitachse und Liste"></div>
+    <p class="result" id="result" role="status" hidden></p>
+    <section class="timeline" id="timeline" aria-labelledby="timelineTitle" hidden></section>
+    <div class="folds" id="folds"></div>
+    <div id="board"></div>
+    <footer>
+      <p id="footnote"></p>
+      <p>Inoffizielles Fanprojekt ohne Verbindung zu CBS Studios oder Paramount. Star Trek und alle zugehörigen Namen sind Marken ihrer Inhaber.</p>
+    </footer>
+  </main>
+</div>
+<button class="totop" id="totop" type="button" hidden>Auf die Brücke</button>
+<div class="toast" id="toast" role="status" hidden></div>
+<noscript><p class="noscript">Dieses Board braucht JavaScript.</p></noscript>
+<script type="module" src="assets/app.js"></script>
+</body>
+</html>
