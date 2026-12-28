@@ -1,8 +1,8 @@
-# Serien-Achievements
+# Binge Board
 
 Spoiler-free achievement boards for TV series. The progress comes from [Refract](https://getrefract.app).
 
-Site: https://vashtaneradan.github.io/supernatural-achievements/
+Site: https://vashtaneradan.github.io/binge-board/
 
 | Path | Content |
 | --- | --- |
