@@ -175,6 +175,14 @@ main{padding:20px 0 70px}
 .totop.go svg{transform:translateX(70px)}
 .sprog{display:flex;align-items:center;gap:14px;margin-top:14px}
 .sprog+.sprog{margin-top:8px}
+.lamps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin-top:14px}
+.lamps i,.lamps button{display:block;position:relative;height:14px;min-height:0;padding:0;border-radius:4px;background:#1a110a;border:1px solid #5a3e24}
+.lamps .on{background:radial-gradient(circle at 50% 30%,#ffe7b0,#ffb547 55%,#c47a18);border-color:#ffb547;box-shadow:0 0 7px #ffb54766}
+.lamps .again{box-shadow:0 0 0 2px #d8222e,0 0 8px #d8222e88}
+.lamps .mark::after{content:"";position:absolute;left:50%;bottom:-7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#ff6b6b}
+.lamps.edit button{height:26px;font:11px "Share Tech Mono",monospace;color:#e0c9a6;cursor:pointer}
+.lamps.edit button.on{color:#1a1612}
+.lamps.edit button:disabled{cursor:default;opacity:1}
 .sprog span{flex:none;width:10.5em;text-align:right;font:14px "Share Tech Mono",monospace;color:#e0c9a6}
 .sbar{flex:1;height:10px;background:#1a110a;border:1px solid #5a3e24;border-radius:5px;overflow:hidden}
 .sbar i{display:block;height:100%;background:var(--amber);border-radius:5px;transition:width .8s}
@@ -237,6 +245,8 @@ footer .blade{position:absolute;width:26px;height:132px;top:-46px}
  .achv{font-size:40px}.achv small{font-size:20px}
  .season{padding:12px 12px 16px;margin-top:14px}
  .sprog .lg{display:none!important}.sprog .sm{display:inline!important}
+ .lamps{gap:3px;margin-top:12px}.lamps i{height:12px;border-radius:3px}
+ .lamps.edit{grid-template-columns:repeat(8,minmax(0,1fr))}.lamps.edit button{height:30px}
  .sync{padding:12px 0}
  .sync p{font-size:14px}
  .sync .hint{display:none}
@@ -331,6 +341,19 @@ function card(a,w){
  return '<article class="card open'+(nw||wa?' new':'')+(ag?' again':'')+'">'+deco(a,true)+sketch(a)+(nw?'<span class="tag">Neu</span>':wa?'<span class="tag">Wieder</span>':'')+STAR+seal+'<span class="ep">'+ep+'</span>'+body+chip+btn+'</article>';
 }
 
+const lamps=(s,n,w,items)=>{
+ const marks=new Set(items.filter(a=>!a.season).map(a=>a.e));
+ let h='';
+ for(let e=1;e<=n;e++){
+  const id=s+'-'+e,on=w.has(id),again=extra.again&&extra.again[id];
+  const cls=[on&&'on',marks.has(e)&&'mark',again&&'again'].filter(Boolean).join(' ');
+  const lbl='Folge '+e+(on?' gesehen':' noch nicht gesehen')+(again?', '+(again+1)+'× geschaut':'')+(marks.has(e)?', mit Achievement':'');
+  if(manualMode)h+='<button type="button" class="'+cls+'" '+(on?(manual.has(id)&&!synced.has(id)?'data-unmark="'+id+'"':'disabled'):'data-mark="'+id+'"')+' aria-pressed="'+on+'" aria-label="Staffel '+s+', '+lbl+'">'+e+'</button>';
+  else h+='<i class="'+cls+'" title="'+lbl+'"></i>';
+ }
+ const c=count(w,s);
+ return '<div class="lamps'+(manualMode?' edit':'')+'" style="--n:'+n+'"'+(manualMode?'':' role="img" aria-label="Staffel '+s+': '+c+' von '+n+' Folgen gesehen"')+'>'+h+'</div>';
+};
 function render(){
  const w=seen();
  const openIds=ACH.filter(a=>isOpen(a,w)).map(a=>a.id);
@@ -366,6 +389,7 @@ function render(){
   h+='<section class="season'+(closed?' closed':'')+'" id="staffel-'+s+'"><h2><button class="fold" data-fold="'+s+'" aria-expanded="'+!closed+'" aria-controls="grid-'+s+'"><span class="chev" aria-hidden="true"></span>Staffel '+s+' <small>'+items.filter(a=>isOpen(a,w)).length+' von '+items.length+' Achievements</small></button></h2>'
    +'<div class="sprog"><div class="sbar" role="progressbar" aria-label="Staffel '+s+' gesehen" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+c+'"><i style="width:'+(c/n*100)+'%"></i></div><span>'+c+' von '+n+' Folgen</span></div>'
    +(extra.rewatches?'<div class="sprog rw"><div class="sbar" role="progressbar" aria-label="Staffel '+s+' nochmal geschaut" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+rw+'"><i style="width:'+(rw/n*100)+'%"></i></div><span>Rewatch '+rw+' von '+n+'</span></div>':'')
+   +lamps(s,n,w,items)
    +'<div class="grid" id="grid-'+s+'">'+items.map(a=>card(a,w)).join('')+'</div></section>';
  }
  $('list').innerHTML=h;
