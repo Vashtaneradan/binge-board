@@ -164,7 +164,7 @@ main{padding:20px 0 70px}
 .fold:focus-visible{outline:2px solid var(--brass);outline-offset:4px}
 .chev{display:inline-block;width:12px;height:12px;border-right:3px solid var(--amber);border-bottom:3px solid var(--amber);transform:rotate(45deg) translate(-3px,-3px);transition:transform .25s;flex:none;align-self:center}
 .season.closed .chev{transform:rotate(-45deg)}
-.season.closed .grid,.season.closed .sprog.rw{display:none}
+.season.closed .grid,.season.closed .epbtns{display:none}
 .allrow{display:flex;justify-content:flex-end;gap:8px;margin-top:6px}
 .allrow button{min-height:36px;font-size:14px;padding:0 12px;background:transparent}
 .totop{position:fixed;right:16px;bottom:18px;z-index:5;display:flex;align-items:center;gap:8px;min-height:52px;padding:6px 14px 6px 8px;border-radius:26px;border:1px solid #4a463d;background:#151513ee;color:var(--ink);font:13px/1.15 "Share Tech Mono",monospace;text-align:left;box-shadow:0 6px 18px #000a}
@@ -173,23 +173,23 @@ main{padding:20px 0 70px}
 .totop .up{width:10px;height:10px;border-left:3px solid var(--amber);border-top:3px solid var(--amber);transform:rotate(45deg);margin:4px 2px 0 6px;flex:none}
 .totop svg{width:48px;height:14px;flex:none;transition:transform .35s ease-in}
 .totop.go svg{transform:translateX(70px)}
-.sprog{display:flex;align-items:center;gap:14px;margin-top:14px}
-.sprog+.sprog{margin-top:8px}
-.lamps{display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr));gap:4px;margin-top:14px}
-.lamps i,.lamps button{display:block;position:relative;height:14px;min-height:0;padding:0;border-radius:4px;background:#1a110a;border:1px solid #5a3e24}
-.lamps .on{background:radial-gradient(circle at 50% 30%,#ffe7b0,#ffb547 55%,#c47a18);border-color:#ffb547;box-shadow:0 0 7px #ffb54766}
-.lamps .again{box-shadow:0 0 0 2px #d8222e,0 0 8px #d8222e88}
-.lamps .mark::after{content:"";position:absolute;left:50%;bottom:-7px;width:4px;height:4px;margin-left:-2px;border-radius:50%;background:#ff6b6b}
-.lamps.edit button{height:26px;font:11px "Share Tech Mono",monospace;color:#e0c9a6;cursor:pointer}
-.lamps.edit button.on{color:#1a1612}
-.lamps.edit button:disabled{cursor:default;opacity:1}
-.sprog span{flex:none;width:10.5em;text-align:right;font:14px "Share Tech Mono",monospace;color:#e0c9a6}
-.sbar{flex:1;height:10px;background:#1a110a;border:1px solid #5a3e24;border-radius:5px;overflow:hidden}
-.sbar i{display:block;height:100%;background:var(--amber);border-radius:5px;transition:width .8s}
-.sprog.rw .sbar{height:7px}
-.sprog.rw .sbar i{background:#d8222e}
-.sprog.rw span{color:#ff8a8a}
-.sprog b{font-weight:400}.sprog .sm{display:none}
+.dial{display:flex;align-items:center;gap:16px;margin-top:14px}
+.scale{flex:1;position:relative;height:48px;padding:0 8px;border-radius:7px;background:linear-gradient(180deg,#0f0a06,#1c130b);border:1px solid #5a3e24;box-shadow:inset 0 2px 8px #000c;display:grid;grid-template-columns:repeat(var(--n),minmax(0,1fr))}
+.scale::before{content:"";position:absolute;left:8px;right:8px;bottom:14px;height:1px;background:#5a3e24}
+.scale i{position:relative;display:block}
+.scale i::before{content:"";position:absolute;left:50%;bottom:14px;width:2px;height:7px;margin-left:-1px;border-radius:1px;background:#6b5038}
+.scale i.on::before{height:22px;background:#ffb547;box-shadow:0 0 6px #ffb547aa}
+.scale i.again::after{content:"";position:absolute;left:50%;bottom:39px;width:5px;height:5px;margin-left:-2.5px;border-radius:50%;background:#ff5a4a;box-shadow:0 0 6px #ff5a4a}
+.scale i b{position:absolute;left:50%;bottom:4px;width:5px;height:5px;margin-left:-2.5px;transform:rotate(45deg);background:var(--brass);opacity:.45}
+.scale i.on b{opacity:1}
+.scale i u{position:absolute;left:50%;top:4px;bottom:4px;width:2px;margin-left:-1px;background:#e8343e;box-shadow:0 0 8px #e8343e}
+.dtxt{flex:none;min-width:8.5em;text-align:right;font:14px/1.35 "Share Tech Mono",monospace;color:#e0c9a6}
+.dtxt b{font:400 22px/1 "Bebas Neue",sans-serif;color:var(--amber);letter-spacing:.03em}
+.dtxt em{display:block;font-style:normal;font-size:12px;color:#ff8a7a}
+.epbtns{display:grid;grid-template-columns:repeat(auto-fill,minmax(38px,1fr));gap:6px;margin-top:14px}
+.epbtns button{min-height:34px;padding:0;font:13px "Share Tech Mono",monospace;color:#e0c9a6;background:#1a110a;border:1px solid #5a3e24;border-radius:6px;cursor:pointer}
+.epbtns button.on{background:#ffb547;border-color:#ffb547;color:#1a1612}
+.epbtns button:disabled{cursor:default;opacity:.85}
 .season h2{font-size:30px;color:#f2ede1;display:flex;align-items:baseline;gap:14px;flex-wrap:wrap}
 .season h2 small{font:14px "Share Tech Mono",monospace;color:#e0c9a6;letter-spacing:.04em}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:16px;margin-top:18px}
@@ -244,19 +244,17 @@ footer .blade{position:absolute;width:26px;height:132px;top:-46px}
  .cassette{padding:10px 12px}.cassette .name{font-size:26px}.reels span{width:26px;height:26px;border-width:5px}
  .achv{font-size:40px}.achv small{font-size:20px}
  .season{padding:12px 12px 16px;margin-top:14px}
- .sprog .lg{display:none!important}.sprog .sm{display:inline!important}
- .lamps{gap:3px;margin-top:12px}.lamps i{height:12px;border-radius:3px}
- .lamps.edit{grid-template-columns:repeat(8,minmax(0,1fr))}.lamps.edit button{height:30px}
+ .dial{gap:10px;margin-top:10px}.scale{height:42px;padding:0 5px}.scale::before{left:5px;right:5px}
+ .scale i::before{bottom:13px}.scale i.on::before{height:18px}.scale i.again::after{bottom:34px;width:4px;height:4px;margin-left:-2px}
+ .dtxt{min-width:0;font-size:12px}.dtxt b{font-size:19px}.dtxt em{font-size:11px}
  .sync{padding:12px 0}
  .sync p{font-size:14px}
  .sync .hint{display:none}
  .season h2{font-size:23px;padding-bottom:12px}
  .fold{gap:8px}
  .season h2 small{font-size:12px}
- .sprog{gap:10px;margin-top:10px}
- .sprog span{width:auto;min-width:5.5em;font-size:12px;white-space:nowrap}
  .season.closed h2{padding-bottom:10px}
- .season.closed .sprog{margin-top:8px}
+ .season.closed .dial{margin-top:8px}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;row-gap:22px;margin-top:14px}
  .card{padding:14px 10px 12px;gap:4px}
  .card h3{font-size:16px}
@@ -341,18 +339,23 @@ function card(a,w){
  return '<article class="card open'+(nw||wa?' new':'')+(ag?' again':'')+'">'+deco(a,true)+sketch(a)+(nw?'<span class="tag">Neu</span>':wa?'<span class="tag">Wieder</span>':'')+STAR+seal+'<span class="ep">'+ep+'</span>'+body+chip+btn+'</article>';
 }
 
-const lamps=(s,n,w,items)=>{
+const dial=(s,n,w,items,c,rw,next)=>{
  const marks=new Set(items.filter(a=>!a.season).map(a=>a.e));
+ const txt='<span class="dtxt"><b>'+c+'</b> / '+n+' Folgen'+(rw?'<em>'+rw+' nochmal geschaut</em>':'')+'</span>';
+ let btns='';
+ if(manualMode){
+  let h='';
+  for(let e=1;e<=n;e++){const id=s+'-'+e,on=w.has(id);
+   h+='<button type="button" class="'+(on?'on':'')+'" '+(on?(manual.has(id)&&!synced.has(id)?'data-unmark="'+id+'"':'disabled'):'data-mark="'+id+'"')+' aria-pressed="'+on+'" aria-label="Staffel '+s+', Folge '+e+(on?' gesehen':' noch nicht gesehen')+'">'+e+'</button>'}
+  btns='<div class="epbtns">'+h+'</div>';
+ }
  let h='';
  for(let e=1;e<=n;e++){
   const id=s+'-'+e,on=w.has(id),again=extra.again&&extra.again[id];
-  const cls=[on&&'on',marks.has(e)&&'mark',again&&'again'].filter(Boolean).join(' ');
-  const lbl='Folge '+e+(on?' gesehen':' noch nicht gesehen')+(again?', '+(again+1)+'× geschaut':'')+(marks.has(e)?', mit Achievement':'');
-  if(manualMode)h+='<button type="button" class="'+cls+'" '+(on?(manual.has(id)&&!synced.has(id)?'data-unmark="'+id+'"':'disabled'):'data-mark="'+id+'"')+' aria-pressed="'+on+'" aria-label="Staffel '+s+', '+lbl+'">'+e+'</button>';
-  else h+='<i class="'+cls+'" title="'+lbl+'"></i>';
+  const lbl='Folge '+e+(on?' gesehen':' noch nicht gesehen')+(again?', '+(again+1)+'× geschaut':'')+(marks.has(e)?', mit Achievement':'')+(e===next?', als Nächstes dran':'');
+  h+='<i class="'+[on&&'on',again&&'again'].filter(Boolean).join(' ')+'" title="'+lbl+'">'+(marks.has(e)?'<b></b>':'')+(e===next?'<u></u>':'')+'</i>';
  }
- const c=count(w,s);
- return '<div class="lamps'+(manualMode?' edit':'')+'" style="--n:'+n+'"'+(manualMode?'':' role="img" aria-label="Staffel '+s+': '+c+' von '+n+' Folgen gesehen"')+'>'+h+'</div>';
+ return '<div class="dial"><div class="scale" style="--n:'+n+'" role="img" aria-label="Staffel '+s+': '+c+' von '+n+' Folgen gesehen'+(rw?', '+rw+' nochmal geschaut':'')+'">'+h+'</div>'+txt+'</div>'+btns;
 };
 function render(){
  const w=seen();
@@ -387,9 +390,7 @@ function render(){
   const n=SEASONS[s-1],c=count(w,s);let rw=0;if(extra.again)for(let e=1;e<=n;e++)if(extra.again[s+'-'+e])rw++;
   const allOpen=items.every(a=>isOpen(a,w)),closed=s in fold?fold[s]:(allOpen&&c===n);
   h+='<section class="season'+(closed?' closed':'')+'" id="staffel-'+s+'"><h2><button class="fold" data-fold="'+s+'" aria-expanded="'+!closed+'" aria-controls="grid-'+s+'"><span class="chev" aria-hidden="true"></span>Staffel '+s+' <small>'+items.filter(a=>isOpen(a,w)).length+' von '+items.length+' Achievements</small></button></h2>'
-   +'<div class="sprog"><div class="sbar" role="progressbar" aria-label="Staffel '+s+' gesehen" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+c+'"><i style="width:'+(c/n*100)+'%"></i></div><span>'+c+' von '+n+' Folgen</span></div>'
-   +(extra.rewatches?'<div class="sprog rw"><div class="sbar" role="progressbar" aria-label="Staffel '+s+' nochmal geschaut" aria-valuemin="0" aria-valuemax="'+n+'" aria-valuenow="'+rw+'"><i style="width:'+(rw/n*100)+'%"></i></div><span>Rewatch '+rw+' von '+n+'</span></div>':'')
-   +lamps(s,n,w,items)
+   +dial(s,n,w,items,c,rw,c<n?Array.from({length:n},(_,i)=>i+1).find(e=>!w.has(s+'-'+e)):0)
    +'<div class="grid" id="grid-'+s+'">'+items.map(a=>card(a,w)).join('')+'</div></section>';
  }
  $('list').innerHTML=h;
